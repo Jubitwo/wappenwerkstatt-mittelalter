@@ -233,5 +233,14 @@ window.BILDNACHWEIS = {
     "lizenz": "Public domain",
     "lizenzUrl": "",
     "quelle": "https://commons.wikimedia.org/wiki/File:Klosterplan_St._Gallen_Cod._Sang._1092_recto.jpg"
+  },
+  "herold-portraet": {
+    "datei": "img/wiki/herold-portraet.jpg",
+    "titel": "Portret van de heraut Nassau-Vianden - Portrait of the herald of Nassau-Vianden - Wapenboek Nassau-Vianden - KB 1900 A 016, folium 01v.jpg",
+    "urheber": "Herald of Nassau-Vianden",
+    "datum": "etwa 1485 bis 1495",
+    "lizenz": "Public domain",
+    "lizenzUrl": "",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Portret_van_de_heraut_Nassau-Vianden_-_Portrait_of_the_herald_of_Nassau-Vianden_-_Wapenboek_Nassau-Vianden_-_KB_1900_A_016,_folium_01v.jpg"
   }
 };
