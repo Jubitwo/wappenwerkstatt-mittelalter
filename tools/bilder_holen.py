@@ -48,7 +48,7 @@ def ohne_html(text):
 def info(titel, breite):
     params = {
         "action": "query", "format": "json", "prop": "imageinfo",
-        "iiprop": "url|size|extmetadata", "iiextmetadatalanguage": "de",
+        "iiprop": "url|size|extmetadata|user", "iiextmetadatalanguage": "de",
         "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|DateTimeOriginal|Credit",
         "titles": titel,
     }
@@ -114,7 +114,7 @@ def main():
             nachweise[b["id"]] = {
                 "datei": b["datei"],
                 "titel": b["titel"].replace("File:", ""),
-                "urheber": ohne_html(meta.get("Artist", {}).get("value", "")) or "unbekannt",
+                "urheber": ohne_html(meta.get("Artist", {}).get("value", "")) or ("siehe Quelle (Commons-Nutzer: " + ii.get("user", "?") + ")"),
                 "datum": ohne_html(meta.get("DateTimeOriginal", {}).get("value", "")),
                 "lizenz": lizenz,
                 "lizenzUrl": meta.get("LicenseUrl", {}).get("value", ""),

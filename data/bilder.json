@@ -157,6 +157,18 @@
       "titel": "File:Klosterplan St. Gallen Cod. Sang. 1092 recto.jpg",
       "datei": "img/wiki/klosterplan-st-gallen.jpg",
       "breite": 896
+    },
+    {
+      "id": "herold-portraet",
+      "titel": "File:Portret van de heraut Nassau-Vianden - Portrait of the herald of Nassau-Vianden - Wapenboek Nassau-Vianden - KB 1900 A 016, folium 01v.jpg",
+      "datei": "img/wiki/herold-portraet.jpg",
+      "breite": 420,
+      "ausschnitt": [
+        0.26,
+        0.035,
+        0.79,
+        0.62
+      ]
     }
   ]
 }

@@ -66,7 +66,7 @@ window.BILDNACHWEIS = {
   "fig-loewe": {
     "datei": "img/figuren/loewe.svg",
     "titel": "Meuble héraldique Lion.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Smasongarrison)",
     "datum": "7. November 2008",
     "lizenz": "Public domain",
     "lizenzUrl": "",
@@ -75,7 +75,7 @@ window.BILDNACHWEIS = {
   "fig-adler": {
     "datei": "img/figuren/adler.svg",
     "titel": "Meuble héraldique Aigle Medieval 1.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: F5JMH)",
     "datum": "11. Februar 2014",
     "lizenz": "CC BY-SA 3.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -93,7 +93,7 @@ window.BILDNACHWEIS = {
   "fig-pferd": {
     "datei": "img/figuren/pferd.svg",
     "titel": "Meuble héraldique Cheval passant.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Lokal Profil)",
     "datum": "21. Mai 2011",
     "lizenz": "CC BY-SA 2.5",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.5",
@@ -102,7 +102,7 @@ window.BILDNACHWEIS = {
   "fig-hirschstange": {
     "datei": "img/figuren/hirschstange.svg",
     "titel": "Meuble héraldique Demi-ramure de cerf.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Jpgibert)",
     "datum": "30. Dezember 2023",
     "lizenz": "CC BY 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -111,7 +111,7 @@ window.BILDNACHWEIS = {
   "fig-turm": {
     "datei": "img/figuren/turm.svg",
     "titel": "Meuble héraldique Tour crénelée 1.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Jpgibert)",
     "datum": "28. November 2011",
     "lizenz": "CC BY-SA 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -120,7 +120,7 @@ window.BILDNACHWEIS = {
   "fig-schluessel": {
     "datei": "img/figuren/schluessel.svg",
     "titel": "Meuble héraldique - Clé.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Wagner51)",
     "datum": "",
     "lizenz": "CC BY-SA 3.0",
     "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
@@ -129,7 +129,7 @@ window.BILDNACHWEIS = {
   "fig-schwert": {
     "datei": "img/figuren/schwert.svg",
     "titel": "Meuble héraldique Epée droite.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Etxeko)",
     "datum": "5. November 2011",
     "lizenz": "CC BY-SA 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -138,7 +138,7 @@ window.BILDNACHWEIS = {
   "fig-rad": {
     "datei": "img/figuren/rad.svg",
     "titel": "Meuble héraldique Roue à 8 rais.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Jpgibert)",
     "datum": "2. Februar 2020",
     "lizenz": "CC BY 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -147,7 +147,7 @@ window.BILDNACHWEIS = {
   "fig-krone": {
     "datei": "img/figuren/krone.svg",
     "titel": "Meuble héraldique Couronne.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Ssire)",
     "datum": "",
     "lizenz": "CC BY-SA 3.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -156,7 +156,7 @@ window.BILDNACHWEIS = {
   "fig-baum": {
     "datei": "img/figuren/baum.svg",
     "titel": "Meuble héraldique Arbre.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Jpgibert)",
     "datum": "31. Januar 2020",
     "lizenz": "CC BY 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -165,7 +165,7 @@ window.BILDNACHWEIS = {
   "fig-fisch": {
     "datei": "img/figuren/fisch.svg",
     "titel": "Meuble héraldique - Poisson.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Wagner51)",
     "datum": "",
     "lizenz": "CC BY-SA 3.0",
     "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
@@ -174,7 +174,7 @@ window.BILDNACHWEIS = {
   "fig-kreuz": {
     "datei": "img/figuren/kreuz.svg",
     "titel": "Meuble héraldique Croix pattée.svg",
-    "urheber": "unbekannt",
+    "urheber": "siehe Quelle (Commons-Nutzer: Etxeko)",
     "datum": "3. Dezember 2011",
     "lizenz": "CC BY-SA 4.0",
     "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
