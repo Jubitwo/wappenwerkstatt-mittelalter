@@ -636,3 +636,78 @@ fieldset.schritt legend { font-family: var(--zwischen); font-variant: normal; fo
   table.dreifelder { font-size: .82rem; }
   table.dreifelder th, table.dreifelder td { padding: .4rem .15rem; }
 }
+
+/* =====================================================================
+   OPTIK 2.1 – kräftiger: Zinnen, Rasterpunkte, schräge Panels,
+   Comic-Explosion, Burg-Silhouette
+   ===================================================================== */
+:root { --raster: rgba(29, 26, 23, .16); }
+:root[data-theme="dunkel"] { --raster: rgba(201, 154, 30, .16); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="hell"]) { --raster: rgba(201, 154, 30, .16); } }
+
+/* Rasterpunkte auch im Seitenhintergrund (sehr leicht) */
+body {
+  background-image:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(70, 40, 10, .30) 100%),
+    radial-gradient(var(--raster) 1px, transparent 1.3px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.1 0 0 0 0.11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: auto, 9px 9px, auto;
+  background-attachment: fixed, scroll, scroll;
+}
+
+/* Zinnen unter der Kopfleiste */
+.kopf::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -15px; height: 11px; pointer-events: none;
+  background: linear-gradient(90deg, #23170e 0 58%, transparent 58% 100%) 0 0 / 26px 11px repeat-x;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .35));
+}
+.wrap { padding-top: .4rem; }
+
+/* Rasterpunkte in der Panel-Ecke */
+.blatt:not(.konf-vorschau) { position: relative; }
+.blatt:not(.merke):not(.konf-vorschau)::before {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 150px; height: 100px; pointer-events: none;
+  background-image: radial-gradient(var(--raster) 1.5px, transparent 1.8px); background-size: 7px 7px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%); border-bottom-right-radius: 8px;
+}
+
+/* Leicht schräge Info-Panels (Aufgaben bleiben gerade) */
+@media (prefers-reduced-motion: no-preference) {
+  article.blatt.initiale:nth-of-type(odd) { transform: rotate(-.45deg); }
+  article.blatt.initiale:nth-of-type(even) { transform: rotate(.4deg); }
+  .weg li:nth-child(odd) a { transform: rotate(-.6deg); }
+  .weg li:nth-child(even) a { transform: rotate(.5deg); }
+  .weg li a:hover { transform: rotate(0) translate(-2px, -2px); }
+  .stationskopf { transform: rotate(-.6deg); }
+  .sprechblase { transform: rotate(.5deg); }
+}
+
+/* Stärkere Panel-Linien */
+.blatt, .stationskopf, .merke { border-width: 3.5px; }
+.blatt { box-shadow: 7px 7px 0 var(--tusche); }
+
+/* Seitentitel kräftiger */
+h1 { text-shadow: 3px 3px 0 var(--bg), 5px 5px 0 rgba(168, 40, 30, .55); }
+
+/* Comic-Explosion bei „Richtig!“ */
+.rueckmeldung.gut > strong:first-child {
+  display: inline-block; background: #f2d675; color: #a8281e;
+  padding: .55em 1.1em; margin: .1rem .5rem .4rem 0; transform: rotate(-5deg);
+  clip-path: polygon(50% 0, 58% 22%, 78% 6%, 74% 30%, 98% 24%, 82% 44%, 100% 58%, 78% 64%, 88% 88%, 64% 76%, 56% 100%, 46% 78%, 24% 96%, 28% 72%, 2% 76%, 18% 56%, 0 40%, 22% 34%, 12% 10%, 36% 22%);
+  text-shadow: 1px 1px 0 #fff;
+}
+.rueckmeldung.schlecht > strong:first-child { display: inline-block; transform: rotate(-2deg); }
+
+/* Herold im Merkkasten */
+.merke .herold-mini { float: left; width: 58px; height: auto; margin: -.2rem .7rem .3rem -.2rem; }
+.merke ul { clear: none; }
+
+/* Herold mit Fanfare auf der Startseite */
+.held img.herold-fanfare { width: min(330px, 85vw); height: auto; display: block; margin: 0 auto; filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, .18)); }
+
+/* Burg-Silhouette über der Fußleiste */
+.fuss { position: relative; margin-top: 5rem; }
+.fuss::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -62px; height: 58px; pointer-events: none; opacity: .85;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 58' preserveAspectRatio='xMidYMax meet'><path fill='%232b1d12' d='M0 58V44H40V38H46V44H52V38H58V44H64V38H70V44H120V30H126V36H132V30H138V36H144V30H150V44H170V10H176V16H182V10H188V16H194V10H200V0L206 10V16H212V10H218V16H224V10H230V44H250V26H256V32H262V26H268V32H274V26H280V44H330V38H336V44H342V38H348V44H354V38H360V44H400V58Z'/><path fill='%23f2d675' d='M196 22h8v10h-8zM136 40h6v4h-6zM262 36h6v6h-6z'/></svg>") center bottom / contain no-repeat;
+}

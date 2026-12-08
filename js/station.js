@@ -122,7 +122,8 @@
       if (s.merke) {
         const liste = (window.WW.istEinfach() && s.merke.g) ? s.merke.g : s.merke.m;
         ziel.append(el("aside", { class: "merke" },
-          el("h3", null, "📜 Das merke ich mir"),
+          el("img", { class: "herold-mini", src: "img/herold.svg", alt: "", width: "58", height: "68" }),
+          el("h3", null, "Das merke ich mir"),
           el("ul", null, liste.map(p => el("li", null, p)))));
       }
     }

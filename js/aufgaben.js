@@ -92,7 +92,8 @@
       const erg = fns.pruefen(); // { ok: bool, unvollstaendig?: text }
       if (erg.unvollstaendig) { melde("tipp", erg.unvollstaendig); return; }
       if (erg.ok) {
-        melde("gut", "<strong>Richtig!</strong> " + t(a.erklaerung || ""));
+        const LOB = ["Richtig!", "Bravo!", "Treffer!", "Hervorragend!", "Ausgezeichnet!"];
+        melde("gut", "<strong>" + LOB[Math.floor(Math.random() * LOB.length)] + "</strong> " + t(a.erklaerung || ""));
         window.WW.speichereStatus(stationId, a.id, "richtig");
         abschluss("richtig");
       } else {
