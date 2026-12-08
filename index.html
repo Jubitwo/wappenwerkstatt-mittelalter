@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wappenwerkstatt – Leben im Mittelalter</title>
+  <meta name="description" content="Selbstlernseite Geschichte Klasse 8: Ständegesellschaft, Bauern, Kirche, Ritter, Burg und Heraldik – mit eigenem Wappenkonfigurator.">
+  <link rel="icon" href="img/schild.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="marke" href="index.html"><img src="img/schild.svg" alt="" width="30" height="36"> Wappenwerkstatt</a>
+      <div class="kopf-schalter">
+        <button class="knopf" id="schalter-einfach" type="button" aria-pressed="false">Einfache Sprache</button>
+        <button class="knopf" id="schalter-theme" type="button">☾ Dunkel</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="held">
+      <div>
+        <h1>Wappenwerkstatt</h1>
+        <p class="unterzeile">Leben im Mittelalter – Ritter, Burgen, Bauern und Kirche</p>
+        <div class="blatt initiale">
+          <p id="einleitung"></p>
+        </div>
+      </div>
+      <img class="wappen-gross" src="img/schild.svg" alt="Beispielwappen: in Rot ein goldener Sparren, darüber ein silberner Stern" width="180" height="216">
+    </section>
+
+    <h2>So arbeitest du</h2>
+    <div class="blatt">
+      <ol>
+        <li>Bearbeite die Stationen der Reihe nach. Jede Station passt in etwa eine Unterrichtsstunde.</li>
+        <li>Lies zuerst die <strong>Leitfrage</strong> und die Infotexte. Dann löst du die Aufgaben.</li>
+        <li>Mit <strong>💡 Tipp</strong> bekommst du Hilfe. Nach zwei Fehlversuchen kannst du dir die Lösung ansehen.</li>
+        <li>Aufgaben mit <span class="etikett">Heft / Papier</span> erledigst du im Heft. Danach setzt du den Haken.</li>
+        <li>Am Ende gestaltest du in der <strong>Wappenwerkstatt</strong> dein eigenes Wappen.</li>
+      </ol>
+      <p class="hinweis">Oben rechts kannst du <strong>Einfache Sprache</strong> und die <strong>dunkle Ansicht</strong> einschalten.</p>
+    </div>
+
+    <h2>Dein Weg durch das Mittelalter</h2>
+    <div class="fortschritt" aria-hidden="true"><span id="balken"></span></div>
+    <p class="hinweis" id="fortschritt-text"></p>
+    <ol class="weg" id="weg"></ol>
+
+    <footer class="fuss">
+      <nav>
+        <a href="hilfe.html">Hilfe &amp; FAQ</a>
+        <a href="hilfe.html#neu">Neu in dieser Version</a>
+        <a href="#" id="zuruecksetzen">Fortschritt zurücksetzen</a>
+      </nav>
+      <p>Dein Fortschritt wird nur auf diesem Gerät im Browser gespeichert. Es werden keine Namen oder anderen Daten verschickt.</p>
+    </footer>
+  </main>
+
+  <script src="data/stationen.js"></script>
+  <script>
+    (function () {
+      const { el, t } = WW;
+      const EINLEITUNG = {
+        m: "Vor fast 900 Jahren tauchten auf den Schilden der Ritter die ersten Wappen auf. Doch wer waren diese Ritter? Wie lebten die Bauern, die den größten Teil der Menschen ausmachten? Und welche Rolle spielte die Kirche? In acht Stationen reist du ins Mittelalter. Am Ende gestaltest du dein eigenes Wappen – nach den echten Regeln der Wappenkunde.",
+        g: "Vor fast 900 Jahren gab es die ersten Wappen. Ritter trugen sie auf ihren Schilden. In acht Stationen lernst du das Mittelalter kennen: Ritter, Bauern, Burgen und die Kirche. Am Ende machst du dein eigenes Wappen."
+      };
+      function zeichne() {
+        document.getElementById("einleitung").textContent = t(EINLEITUNG);
+        const weg = document.getElementById("weg");
+        weg.innerHTML = "";
+        let gesamt = 0, erledigt = 0;
+        STATIONEN.forEach(s => {
+          const anzahl = (s.aufgaben || []).length;
+          const fertig = Math.min(WW.erledigtInStation(s.id), anzahl);
+          gesamt += anzahl; erledigt += fertig;
+          let klasse = "siegel", info = "";
+          if (s.status === "geplant") { klasse += " leer"; info = "in Arbeit"; }
+          else if (anzahl && fertig === anzahl) { klasse += " fertig"; info = "✔ geschafft"; }
+          else info = fertig + " von " + anzahl + " Aufgaben";
+          weg.append(el("li", null, el("a", { href: "station.html?nr=" + s.nr },
+            el("span", { class: klasse, "aria-hidden": "true" }, s.nr),
+            el("span", null,
+              el("span", { class: "titel" }, "Station " + s.nr + ": " + s.titel),
+              el("span", { class: "klein" }, s.untertitel),
+              el("span", { class: "klein" }, info)))));
+        });
+        const prozent = gesamt ? Math.round(erledigt / gesamt * 100) : 0;
+        document.getElementById("balken").style.width = prozent + "%";
+        document.getElementById("fortschritt-text").textContent = "Erledigt: " + erledigt + " von " + gesamt + " Aufgaben (" + prozent + " %)";
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        zeichne();
+        document.getElementById("zuruecksetzen").addEventListener("click", e => {
+          e.preventDefault();
+          if (confirm("Willst du deinen gesamten Fortschritt auf diesem Gerät löschen?")) { WW.zuruecksetzen(); zeichne(); }
+        });
+      });
+      document.addEventListener("ww:sprache", zeichne);
+      window.addEventListener("pageshow", zeichne);
+    })();
+  </script>
+</body>
+</html>

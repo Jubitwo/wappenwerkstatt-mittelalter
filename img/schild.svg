@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
+  <title>Beispielwappen: in Rot ein goldener Sparren, darüber ein silberner Stern</title>
+  <defs>
+    <clipPath id="schild"><path d="M5 5H95V52C95 86 72 104 50 116 28 104 5 86 5 52Z"/></clipPath>
+    <linearGradient id="glanz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#schild)">
+    <rect width="100" height="120" fill="#a8281e"/>
+    <path d="M-5 108 50 50 105 108 105 128 50 70 -5 128Z" fill="#c99a1e"/>
+    <path d="M50 14 54.7 28.5H70L57.7 37.5 62.4 52 50 43 37.6 52 42.3 37.5 30 28.5H45.3Z" fill="#f4f1ea"/>
+    <rect width="100" height="120" fill="url(#glanz)"/>
+  </g>
+  <path d="M5 5H95V52C95 86 72 104 50 116 28 104 5 86 5 52Z" fill="none" stroke="#2b2118" stroke-width="3"/>
+</svg>
