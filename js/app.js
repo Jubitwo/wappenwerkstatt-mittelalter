@@ -97,11 +97,39 @@
       fortschritt = {};
       schreiben(SCHLUESSEL.fortschritt, fortschritt);
       try {
+        window.localStorage.removeItem("ww-wappen-v1");
         Object.keys(window.localStorage)
           .filter(k => k.startsWith("ww-text-"))
           .forEach(k => window.localStorage.removeItem(k));
       } catch (e) { /* egal */ }
       document.dispatchEvent(new CustomEvent("ww:fortschritt"));
+    },
+
+    // Stand des eigenen Wappens (aus dem Konfigurator)
+    wappenStand() {
+      const w = lesen("ww-wappen-v1", null);
+      if (!w || !w.spec) return null;
+      return { spec: w.spec, punkte: w.punkte || 0, gesamt: w.gesamt || 9, fertig: !!w.gesamt && w.punkte === w.gesamt };
+    },
+
+    // Kleine Karte mit dem eigenen Wappen und seinem Stand
+    wappenKarte() {
+      const st = WW.wappenStand();
+      const karte = WW.el("div", { class: "blatt konfigurator-hinweis wappen-karte" });
+      if (st && window.WAPPEN) {
+        const bild = WW.el("div", { class: "wappen-mini", html: window.WAPPEN.svg(st.spec, { groesse: 72, titel: "Dein Wappen" }) });
+        karte.append(bild,
+          WW.el("div", null,
+            WW.el("h3", null, st.fertig ? "🛡 Dein Wappen ist fertig ✔" : "🛡 Dein Wappen"),
+            WW.el("p", null, st.fertig ? "Alle Punkte der Checkliste sind erfüllt. Du kannst es jederzeit weiter verändern, speichern oder drucken." : `Checkliste: ${st.punkte} von ${st.gesamt} Punkten erfüllt.`),
+            WW.el("a", { class: "knopf haupt", href: "konfigurator.html" }, st.fertig ? "Wappen ansehen" : "Weiter gestalten")));
+      } else {
+        karte.append(WW.el("div", null,
+          WW.el("h3", null, "🛡 Wappenkonfigurator"),
+          WW.el("p", null, "Gestalte dein eigenes Wappen nach den Regeln der Heraldik – am besten nach Station 7."),
+          WW.el("a", { class: "knopf haupt", href: "konfigurator.html" }, "Konfigurator öffnen")));
+      }
+      return karte;
     },
 
     // Freitexte (offene Aufgaben) lokal merken

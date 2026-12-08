@@ -65,10 +65,8 @@
   // Gemeine Figuren – eigene, vereinfachte Zeichnungen (Mittelpunkt 0/0, ca. 44 × 44)
   const FIGUREN = {
     stern:  { name: "Stern", plural: "Sterne", dativPlural: "Sternen", genus: "m", pfad: "M0 -20 5.9 -8.1 19 -6.2 9.5 3.1 11.8 16.2 0 10 -11.8 16.2 -9.5 3.1 -19 -6.2 -5.9 -8.1Z" },
-    loewe:  { name: "Löwe", plural: "Löwen", dativPlural: "Löwen", genus: "m", pfad:
-      "M-4.6 -20.2L-8.3 -20.2L-11.0 -18.4L-12.9 -15.6L-15.6 -14.7L-16.6 -12.0L-13.8 -11.0L-15.6 -9.2L-12.9 -8.3L-10.1 -9.2L-9.2 -7.4L-12.9 -7.4L-17.5 -9.2L-20.2 -8.3L-19.3 -6.4L-21.2 -4.6L-18.4 -3.7L-13.8 -3.7L-9.2 -2.8L-13.8 -0.9L-18.4 0.0L-19.3 2.8L-16.6 2.8L-16.6 4.6L-12.9 2.8L-7.4 1.8L-5.5 5.5L-7.4 9.2L-11.0 12.9L-15.6 15.6L-18.4 19.3L-14.7 21.2L-12.0 19.3L-9.2 20.2L-7.4 16.6L-2.8 12.9L-0.9 11.0L0.0 14.7L-1.8 20.2L1.8 21.2L4.6 20.2L4.6 15.6L5.5 11.0L7.4 7.4L10.1 4.6L13.8 2.8L16.6 -0.9L16.6 -5.5L13.8 -9.2L12.9 -12.9L15.6 -15.6L18.4 -13.8L17.5 -10.1L20.2 -6.4L20.2 0.0L17.5 4.6L12.9 8.3L9.2 10.1L6.4 9.2L5.5 2.8L3.7 -2.8L2.8 -8.3L1.8 -13.8L-0.9 -18.4ZM-9.2 -17.8A1.3 1.3 0 1 0 -9.2 -15.2A1.3 1.3 0 1 0 -9.2 -17.8Z" },
-    adler:  { name: "Adler", plural: "Adler", dativPlural: "Adlern", genus: "m", skala: 1.2, pfad:
-      "M0 -21C3 -21 5 -19 5 -16L8 -15L5 -13C5 -12 4 -11 3 -10L4 -7L9 -11L13 -18L15 -13L19 -17L19 -11L22 -13L21 -6L18 -3L22 -1L15 2L6 2L4 6L8 12L11 20L5 16L3 22L0 17L-3 22L-5 16L-11 20L-8 12L-4 6L-6 2L-15 2L-22 -1L-18 -3L-21 -6L-22 -13L-19 -11L-19 -17L-15 -13L-13 -18L-9 -11L-4 -7L-3 -10C-5 -11 -6 -13 -6 -16C-6 -19 -3 -21 0 -21Z" },
+    loewe:  { name: "Löwe", plural: "Löwen", dativPlural: "Löwen", genus: "m", pfad: "M-3.6 -20.7L-0.9 -19.8L1.8 -21.2L2.7 -18.0L5.4 -18.4L4.5 -15.3L7.7 -14.4L5.4 -11.7L7.7 -9.0L4.5 -7.7L6.3 -3.6L8.1 0.9L9.5 5.4L11.2 8.1L13.5 5.9L16.7 1.4L17.6 -3.6L16.2 -8.1L18.0 -11.2L21.2 -13.1L20.2 -9.5L22.9 -9.9L20.7 -6.3L19.8 -2.2L18.9 3.1L15.8 8.6L12.2 11.2L12.2 14.0L14.0 18.0L16.7 19.4L16.7 21.6L12.6 21.6L11.7 19.8L9.9 20.7L8.1 18.0L7.2 14.4L4.5 13.5L2.7 15.3L-0.9 18.0L-3.6 19.4L-2.7 21.6L-6.8 21.6L-7.7 19.8L-5.4 17.6L-2.7 14.4L-0.9 10.8L-2.7 5.4L-4.5 1.8L-8.1 2.2L-11.7 1.4L-14.4 2.7L-16.7 1.8L-15.3 0.0L-17.6 -1.4L-15.3 -2.2L-12.6 -1.8L-9.0 -3.1L-5.4 -3.1L-7.2 -6.3L-10.8 -8.1L-13.5 -10.8L-15.8 -9.9L-16.7 -12.2L-14.4 -14.0L-12.6 -12.6L-9.9 -11.7L-6.3 -9.5L-7.7 -11.2L-9.5 -12.2L-12.2 -12.2L-10.3 -14.0L-12.2 -15.3L-10.3 -17.1L-7.7 -18.4L-5.9 -20.2Z", auge: "M-7.7 -16.7A1.0 1.0 0 1 0 -7.7 -14.8A1.0 1.0 0 1 0 -7.7 -16.7Z" },
+    adler:  { name: "Adler", plural: "Adler", dativPlural: "Adlern", genus: "m", pfad: "M0.0 -13.5L3.6 -11.7L4.5 -4.5L3.6 4.5L1.8 9.9L0.0 11.7L-1.8 9.9L-3.6 4.5L-4.5 -4.5L-3.6 -11.7ZM-4.0 -12.6L-6.8 -14.4L-9.5 -14.8L-11.7 -15.3L-14.4 -16.7L-11.2 -17.6L-9.5 -19.4L-6.8 -20.2L-3.6 -19.4L-1.4 -16.2L-2.7 -11.7ZM3.6 -10.8L6.3 -14.4L9.9 -18.0L14.4 -20.7L18.9 -21.6L21.2 -19.4L22.1 -14.4L18.9 -13.5L22.1 -9.0L18.0 -8.1L21.2 -3.6L16.2 -3.6L18.4 1.4L12.6 -0.5L13.5 4.5L8.1 1.4L4.5 -0.9ZM-4.5 -0.9L-8.1 1.4L-13.5 4.5L-12.6 -0.5L-18.4 1.4L-16.2 -3.6L-21.2 -3.6L-18.0 -8.1L-22.1 -9.0L-18.9 -13.5L-22.1 -14.4L-21.2 -19.4L-18.9 -21.6L-14.4 -20.7L-9.9 -18.0L-6.3 -14.4L-3.6 -10.8ZM1.8 9.0L5.9 18.0L3.1 16.7L1.8 20.7L0.0 17.6L-1.8 20.7L-3.1 16.7L-5.9 18.0L-1.8 9.0ZM2.2 6.3L5.9 9.5L7.7 13.5L10.3 14.4L8.1 15.3L7.2 14.0L6.3 15.8L5.0 13.5L3.1 9.9L1.4 8.1ZM-1.4 8.1L-3.1 9.9L-5.0 13.5L-6.3 15.8L-7.2 14.0L-8.1 15.3L-10.3 14.4L-7.7 13.5L-5.9 9.5L-2.2 6.3Z", auge: "M-7.2 -18.5A1.0 1.0 0 1 0 -7.2 -16.6A1.0 1.0 0 1 0 -7.2 -18.5Z" },
     lilie:  { name: "Lilie", plural: "Lilien", dativPlural: "Lilien", genus: "f", pfad:
       "M0 -22C7 -13 7 -4 3 4H-3C-7 -4 -7 -13 0 -22ZM-3 4C-6 -6 -18 -10 -19 -3C-20 3 -14 6 -11 2C-10 8 -6 9 -3 8ZM3 4C6 -6 18 -10 19 -3C20 3 14 6 11 2C10 8 6 9 3 8ZM-12 6H12V11H-12ZM-3 11L-6 21H6L3 11Z" },
     rose:   { name: "Rose", plural: "Rosen", dativPlural: "Rosen", genus: "f", pfad: "M0 -19C7 -19 9 -12 6 -7C11 -11 18 -8 17 -1C16 5 9 6 6 4C10 9 7 17 0 17C-7 17 -10 9 -6 4C-9 6 -16 5 -17 -1C-18 -8 -11 -11 -6 -7C-9 -12 -7 -19 0 -19ZM0 -5A5 5 0 1 0 0 5A5 5 0 1 0 0 -5Z" },
@@ -82,6 +80,10 @@
     kreuz:  { name: "Tatzenkreuz", plural: "Tatzenkreuze", dativPlural: "Tatzenkreuzen", genus: "n", pfad: "M-4 -19H4L6 -6L19 -4V4L6 6L4 19H-4L-6 6L-19 4V-4L-6 -6Z" },
     fisch:  { name: "Fisch", plural: "Fische", dativPlural: "Fischen", genus: "m", pfad: "M-20 0C-12 -11 7 -11 13 0C7 11 -12 11 -20 0ZM13 0L22 -9V9ZM-12 -3A2 2 0 1 0 -12 1A2 2 0 1 0 -12 -3Z" },
     herz:   { name: "Herz", plural: "Herzen", dativPlural: "Herzen", genus: "n", pfad: "M0 17C-25 1 -13 -19 0 -7C13 -19 25 1 0 17Z" },
+    baer:   { name: "Bär", plural: "Bären", dativPlural: "Bären", genus: "m", pfad: "M-20.7 -2.7L-19.8 -5.4L-17.1 -7.2L-16.7 -9.9L-14.4 -11.2L-13.1 -8.6L-9.0 -9.5L-2.7 -11.2L4.5 -10.3L11.7 -8.6L17.1 -5.0L19.8 -1.4L19.8 3.6L18.0 6.3L18.0 11.7L18.9 14.0L14.4 14.0L14.4 8.1L11.7 6.3L9.9 11.7L10.8 14.0L6.3 14.0L6.3 7.2L-4.5 7.2L-6.3 11.7L-5.4 14.0L-9.9 14.0L-9.9 8.1L-11.7 11.7L-10.8 14.0L-15.3 14.0L-14.4 6.3L-15.3 1.8L-18.0 0.0L-20.2 -0.9Z", auge: "M-17.1 -5.9A0.9 0.9 0 1 0 -17.1 -4.0A0.9 0.9 0 1 0 -17.1 -5.9Z" },
+    pferd:  { name: "Pferd", plural: "Pferde", dativPlural: "Pferden", genus: "n", pfad: "M-22.1 -9.0L-21.6 -12.2L-18.9 -16.2L-17.1 -19.8L-16.7 -22.5L-14.8 -20.2L-12.6 -19.8L-9.9 -17.1L-7.7 -12.6L-5.4 -8.1L-1.8 -5.9L9.9 -5.9L14.8 -5.0L17.6 -5.4L20.2 -3.6L21.6 0.0L21.6 5.4L20.2 9.9L18.9 5.4L18.0 0.9L16.7 -1.4L15.8 3.6L14.8 13.5L16.7 18.4L13.5 18.4L12.2 13.5L10.8 4.5L8.6 5.4L9.5 13.5L10.3 18.4L7.2 18.4L5.9 13.5L4.5 4.0L-4.5 4.0L-6.3 13.5L-4.5 18.4L-7.7 18.4L-9.0 13.5L-9.0 5.0L-10.8 5.4L-11.7 13.5L-9.9 18.4L-13.1 18.4L-14.4 13.5L-13.5 1.8L-12.6 -2.7L-14.0 -6.3L-16.7 -7.7L-19.8 -7.2Z", auge: "M-17.1 -15.8A0.9 0.9 0 1 0 -17.1 -13.9A0.9 0.9 0 1 0 -17.1 -15.8Z" },
+    hirschstange: { name: "Hirschstange", plural: "Hirschstangen", dativPlural: "Hirschstangen", genus: "f", linie: true, pfad: "M-3 22C-4 10-6 0-2-8C1-14 6-19 12-23M-4 9L-13 4M-4-1L-13-8M-1-9L-6-18M7-20L10-27" },
+    hammer: { name: "Hammer", plural: "Hämmer", dativPlural: "Hämmern", genus: "m", pfad: "M-15.3 -20.7L15.3 -20.7L15.3 -8.1L-15.3 -8.1ZM-2.7 -8.1L2.7 -8.1L2.7 21.6L-2.7 21.6Z" },
     ring:   { name: "Ring", plural: "Ringe", dativPlural: "Ringen", genus: "m", pfad: "M0 -17A17 17 0 1 1 0 17A17 17 0 1 1 0 -17ZM0 -10A10 10 0 1 0 0 10A10 10 0 1 0 0 -10Z" }
   };
 
@@ -139,6 +141,19 @@
     return zwei ? f[1] : f[0];
   }
 
+
+  // Eine Figur zeichnen (Fläche mit Umriss, oder Linie; Augen als Punkte)
+  function figurMarkup(fig, x, y, sk, farbe) {
+    const hex = (TINKTUREN[farbe] || TINKTUREN.gold).hex;
+    const t = `translate(${x} ${y}) scale(${sk})`;
+    if (fig.linie) {
+      return `<g transform="${t}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${fig.pfad}" stroke="#1d1a17" stroke-width="7.5"/><path d="${fig.pfad}" stroke="${hex}" stroke-width="5"/></g>`;
+    }
+    let m = `<g transform="${t}"><path d="${fig.pfad}" fill="${hex}" fill-rule="${fig.auge ? "nonzero" : "evenodd"}" stroke="#1d1a17" stroke-width="${(1.2 / sk).toFixed(2)}" stroke-linejoin="round"/>`;
+    if (fig.auge) m += `<path d="${fig.auge}" fill="${farbe === "schwarz" ? "#f3f1ea" : "#1d1a17"}"/>`;
+    return m + "</g>";
+  }
+
   // ---------- Schild zeichnen ----------
   function schildInhalt(spec, id) {
     const f = spec.farben || ["silber", "rot"];
@@ -150,7 +165,7 @@
     const fig = FIGUREN[spec.figur];
     if (fig) {
       positionen(spec).forEach(p => {
-        s += `<path d="${fig.pfad}" transform="translate(${p.x} ${p.y}) scale(${(spec.figurGroesse || p.s) * (fig.skala || 1)})" fill="${(TINKTUREN[spec.figurFarbe] || TINKTUREN.gold).hex}" fill-rule="evenodd" stroke="#1d1a17" stroke-width="${(1.2 / p.s).toFixed(2)}" stroke-linejoin="round"/>`;
+        s += figurMarkup(fig, p.x, p.y, (spec.figurGroesse || p.s) * (fig.skala || 1), spec.figurFarbe || "gold");
       });
     }
     s += `</g><path d="${pfad}" fill="none" stroke="#1d1a17" stroke-width="2.5"/>`;
@@ -202,7 +217,7 @@
         s += `<path d="M96 62C80 56 62 40 58 12C66 18 70 16 74 22C76 16 80 16 84 22C86 18 92 20 94 28Z" fill="${F}" stroke="#1d1a17" stroke-width="1.5"/>`;
         s += `<path d="M104 62C120 56 138 40 142 12C134 18 130 16 126 22C124 16 120 16 116 22C114 18 108 20 106 28Z" fill="${M}" stroke="#1d1a17" stroke-width="1.5"/>`;
       } else if (zier === "figur" && FIGUREN[spec.figur]) {
-        s += `<path d="${FIGUREN[spec.figur].pfad}" transform="translate(100 36) scale(${FIGUREN[spec.figur].skala || 1})" fill="${(TINKTUREN[spec.figurFarbe] || TINKTUREN.gold).hex}" fill-rule="evenodd" stroke="#1d1a17" stroke-width="1.2"/>`;
+        s += figurMarkup(FIGUREN[spec.figur], 100, 36, 1, spec.figurFarbe || "gold");
       }
       // Wulst und Topfhelm
       s += `<path d="M72 70H128V122C118 130 82 130 72 122Z" fill="#9aa3ab" stroke="#1d1a17" stroke-width="2"/>`;

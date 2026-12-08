@@ -7,8 +7,8 @@
   <meta name="description" content="Wappenwerkstatt: Selbstlernseite Geschichte Klasse 8 zu Ständegesellschaft, Rittern, Burgen, Bauern, Kirche und Heraldik – mit Wappenkonfigurator.">
   <title>Wappenkonfigurator – Wappenwerkstatt</title>
   <link rel="icon" href="img/schild.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=0.5">
-  <script src="js/app.js?v=0.5"></script>
+  <link rel="stylesheet" href="css/style.css?v=0.6">
+  <script src="js/app.js?v=0.6"></script>
 </head>
 <body>
   <header class="kopf">
@@ -30,6 +30,9 @@
       <!-- Vorschau -->
       <section class="konf-vorschau blatt" aria-label="Vorschau deines Wappens">
         <div id="wappen-gross" class="wappen-buehne"></div>
+        <div class="vorschau-knoepfe">
+          <button class="knopf" id="rueckgaengig" type="button" disabled title="Letzte Änderung zurücknehmen (Strg/⌘ + Z)">↶ Rückgängig</button>
+        </div>
         <div id="farbregel-hinweis" class="rueckmeldung" role="status" aria-live="polite"></div>
         <div class="fernblick">
           <div id="wappen-klein" aria-hidden="true"></div>
@@ -90,7 +93,7 @@
   <!-- Druckansicht (nur beim Drucken sichtbar) -->
   <section id="druck" class="nur-druck" aria-hidden="true"></section>
 
-  <script src="js/wappen.js?v=0.5"></script>
-  <script src="js/konfigurator.js?v=0.5"></script>
+  <script src="js/wappen.js?v=0.6"></script>
+  <script src="js/konfigurator.js?v=0.6"></script>
 </body>
 </html>

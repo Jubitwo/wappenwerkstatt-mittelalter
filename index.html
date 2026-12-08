@@ -7,8 +7,8 @@
   <title>Wappenwerkstatt – Leben im Mittelalter</title>
   <meta name="description" content="Selbstlernseite Geschichte Klasse 8: Ständegesellschaft, Bauern, Kirche, Ritter, Burg und Heraldik – mit eigenem Wappenkonfigurator.">
   <link rel="icon" href="img/schild.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=0.5">
-  <script src="js/app.js?v=0.5"></script>
+  <link rel="stylesheet" href="css/style.css?v=0.6">
+  <script src="js/app.js?v=0.6"></script>
 </head>
 <body>
   <header class="kopf">
@@ -50,11 +50,7 @@
     <div class="fortschritt" aria-hidden="true"><span id="balken"></span></div>
     <p class="hinweis" id="fortschritt-text"></p>
     <ol class="weg" id="weg"></ol>
-    <div class="blatt konfigurator-hinweis">
-      <h3>🛡 Wappenkonfigurator</h3>
-      <p>Gestalte dein eigenes Wappen nach den Regeln der Heraldik – am besten nach Station 7.</p>
-      <a class="knopf haupt" href="konfigurator.html">Konfigurator öffnen</a>
-    </div>
+    <div id="wappen-platz"></div>
 
     <footer class="fuss">
       <nav>
@@ -67,7 +63,8 @@
     </footer>
   </main>
 
-  <script src="data/stationen.js?v=0.5"></script>
+  <script src="data/stationen.js?v=0.6"></script>
+  <script src="js/wappen.js?v=0.6"></script>
   <script>
     (function () {
       const { el, t } = WW;
@@ -98,12 +95,14 @@
         const prozent = gesamt ? Math.round(erledigt / gesamt * 100) : 0;
         document.getElementById("balken").style.width = prozent + "%";
         document.getElementById("fortschritt-text").textContent = "Erledigt: " + erledigt + " von " + gesamt + " Aufgaben (" + prozent + " %)";
+        const platz = document.getElementById("wappen-platz");
+        platz.innerHTML = ""; platz.append(WW.wappenKarte());
       }
       document.addEventListener("DOMContentLoaded", () => {
         zeichne();
         document.getElementById("zuruecksetzen").addEventListener("click", e => {
           e.preventDefault();
-          if (confirm("Willst du deinen gesamten Fortschritt auf diesem Gerät löschen?")) { WW.zuruecksetzen(); zeichne(); }
+          if (confirm("Willst du deinen gesamten Fortschritt auf diesem Gerät löschen? Dazu gehören deine Aufgaben, deine Texte und dein Wappen.")) { WW.zuruecksetzen(); zeichne(); }
         });
       });
       document.addEventListener("ww:sprache", zeichne);

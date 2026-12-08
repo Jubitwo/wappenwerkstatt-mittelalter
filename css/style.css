@@ -414,3 +414,22 @@ fieldset.schritt legend { font-weight: bold; font-size: 1.1rem; padding: 0 .4rem
 /* Druck: nur das Druckblatt */
 #druck { padding: 1cm; font-family: var(--schrift); color: #000; }
 #druck .druck-wappen svg { width: 8cm; height: auto; display: block; margin: .5cm auto; }
+
+/* Konfigurator: Rückgängig, eingeklappte Schritte (Handy) */
+.vorschau-knoepfe { display: flex; justify-content: center; gap: .5rem; margin-top: .5rem; }
+.vorschau-knoepfe .knopf:disabled { opacity: .45; cursor: default; }
+.schritt-zu {
+  font: inherit; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+  background: none; border: none; color: var(--tinte); cursor: pointer; padding: .2rem 0; min-height: 44px; text-align: left;
+}
+.schritt-wahl { font-weight: bold; }
+.schritt-aendern { color: var(--link); white-space: nowrap; font-size: .9rem; }
+fieldset.schritt.eingeklappt { padding-top: .4rem; padding-bottom: .4rem; }
+.schritt-nav { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+@media (max-width: 899px) {
+  fieldset.schritt { scroll-margin-top: calc(var(--kopf-hoehe, 64px) + 250px); }
+  .vorschau-knoepfe .knopf { min-height: 38px; padding: .3rem .8rem; font-size: .9rem; }
+}
+.wappen-karte { display: flex; gap: 1rem; align-items: center; text-align: left; }
+.wappen-karte h3 { margin-top: 0; }
+.wappen-mini svg { display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }

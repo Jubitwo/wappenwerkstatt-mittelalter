@@ -68,18 +68,76 @@
     return b;
   }
 
+  // Verlauf für „Rückgängig“ (nur im Speicher, max. 40 Schritte)
+  const verlauf = [];
+  function merke() {
+    verlauf.push(JSON.stringify(zustand.spec));
+    if (verlauf.length > 40) verlauf.shift();
+  }
+  function rueckgaengig() {
+    if (!verlauf.length) return;
+    zustand.spec = Object.assign({}, STANDARD, JSON.parse(verlauf.pop()));
+    speichern();
+    zeichne();
+  }
+
   function setze(aenderung) {
+    const vorher = JSON.stringify(zustand.spec);
+    const probe = Object.assign({}, zustand.spec, aenderung);
+    if (JSON.stringify(probe) === vorher) return;
+    merke();
     Object.assign(zustand.spec, aenderung);
     if (!zustand.spec.figur && zustand.spec.helmzier === "figur") zustand.spec.helmzier = "keine";
     speichern();
     zeichne();
   }
 
+  const SCHRITTE = 6;
+  let offen = 1;
+  const handy = window.matchMedia ? window.matchMedia("(max-width: 899px)") : { matches: false };
+
+  function oeffne(nr, scrollen) {
+    offen = nr;
+    zeichneSchritte();
+    if (scrollen) {
+      const f = document.getElementById("schritt-" + nr);
+      if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // Kurzfassung der Auswahl für eingeklappte Schritte
+  function zusammenfassung(nr) {
+    const s = zustand.spec;
+    const T = k => W.TINKTUREN[k].name;
+    switch (nr) {
+      case 1: return W.SCHILDE[s.schild].name;
+      case 2: return W.TEILUNGEN[s.teilung].name;
+      case 3: return s.teilung && s.teilung !== "ohne" ? `${T(s.farben[0])} und ${T(s.farben[1])}` : T(s.farben[0]);
+      case 4: return s.figur ? `${s.anzahl > 1 ? s.anzahl + " × " : ""}${W.FIGUREN[s.figur].name} in ${T(s.figurFarbe)}` : "keine Figur";
+      case 5: return s.oberwappen ? `mit Helm${s.helmzier !== "keine" ? " (" + W.HELMZIER[s.helmzier].name + ")" : ""}` : "ohne Helm";
+      case 6: return (s.wahlspruch || "").trim() ? `„${s.wahlspruch.trim()}“` : "kein Wahlspruch";
+    }
+    return "";
+  }
+
   function schritt(nr, titel, hilfe, ...inhalt) {
-    return el("fieldset", { class: "blatt schritt" },
-      el("legend", null, el("span", { class: "schritt-nr" }, nr), " ", t(titel)),
+    const zu = handy.matches && nr !== offen;
+    const kopf = el("legend", null, el("span", { class: "schritt-nr" }, nr), " ", t(titel));
+    if (zu) {
+      const knopf = el("button", { class: "schritt-zu", type: "button", "aria-expanded": "false" },
+        el("span", { class: "schritt-wahl" }, zusammenfassung(nr)), el("span", { class: "schritt-aendern" }, "ändern ▾"));
+      knopf.addEventListener("click", () => oeffne(nr, true));
+      return el("fieldset", { class: "blatt schritt eingeklappt", id: "schritt-" + nr }, kopf, knopf);
+    }
+    const nav = handy.matches ? el("div", { class: "schritt-nav" },
+      nr > 1 ? el("button", { class: "knopf leise", type: "button", onclick: () => oeffne(nr - 1, true) }, "← Zurück") : el("span"),
+      nr < SCHRITTE
+        ? el("button", { class: "knopf haupt", type: "button", onclick: () => oeffne(nr + 1, true) }, `Weiter zu Schritt ${nr + 1} →`)
+        : el("button", { class: "knopf haupt", type: "button", onclick: () => document.getElementById("checkliste").scrollIntoView({ behavior: "smooth", block: "center" }) }, "Fertig – zur Checkliste ↓")) : null;
+    return el("fieldset", { class: "blatt schritt", id: "schritt-" + nr },
+      kopf,
       hilfe ? el("p", { class: "hinweis" }, t(hilfe)) : null,
-      ...inhalt);
+      ...inhalt, nav);
   }
 
   function farbKacheln(aktuell, onwahl, mitPelz) {
@@ -141,12 +199,21 @@
 
     // 6 Wahlspruch
     const eingabe = el("input", { type: "text", class: "textfeld", maxlength: "28", value: s.wahlspruch || "", placeholder: "z. B. Treu und mutig", "aria-label": "Wahlspruch" });
+    let vorEingabe = null;
+    eingabe.addEventListener("focus", () => { vorEingabe = JSON.stringify(zustand.spec); });
+    eingabe.addEventListener("change", () => { if (vorEingabe && vorEingabe !== JSON.stringify(zustand.spec)) { verlauf.push(vorEingabe); knopfRueck(); } });
     eingabe.addEventListener("input", () => { zustand.spec.wahlspruch = eingabe.value; speichern(); zeichneVorschau(); zeichneCheckliste(); });
     ziel.append(schritt(6, TX.s6, TX.s6h, eingabe));
   }
 
   // ---------- Vorschau ----------
+  function knopfRueck() {
+    const k = document.getElementById("rueckgaengig");
+    if (k) k.disabled = verlauf.length === 0;
+  }
+
   function zeichneVorschau() {
+    knopfRueck();
     const s = zustand.spec;
     document.getElementById("wappen-gross").innerHTML = W.vollSvg(s, { breite: 260, titel: W.blasonierung(s) });
     document.getElementById("wappen-klein").innerHTML = W.svg(s, { groesse: 26 });
@@ -205,6 +272,10 @@
       liste.append(li);
     });
     const erfuellt = p.filter(x => x.ok).length;
+    if (zustand.punkte !== erfuellt || zustand.gesamt !== p.length) {
+      zustand.punkte = erfuellt; zustand.gesamt = p.length;
+      speichern();
+    }
     document.getElementById("ck-titel").textContent = `${erfuellt} von ${p.length} Punkten erfüllt`;
     document.getElementById("ck-balken").style.width = Math.round(erfuellt / p.length * 100) + "%";
     const fertig = document.getElementById("ck-fertig");
@@ -291,12 +362,20 @@
     document.getElementById("drucken").addEventListener("click", drucken);
     document.getElementById("neu").addEventListener("click", () => {
       if (!confirm("Willst du dein Wappen und deine Texte löschen und neu beginnen?")) return;
+      merke();
       zustand = { spec: Object.assign({}, STANDARD), blason: "", begruendung: "", fern: false };
+      offen = 1;
       speichern();
       blason.value = ""; begr.value = "";
       document.getElementById("herold-antwort").classList.remove("zeigen");
       zeichne();
     });
+    document.getElementById("rueckgaengig").addEventListener("click", rueckgaengig);
+    document.addEventListener("keydown", e => {
+      const imText = /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName);
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !imText) { e.preventDefault(); rueckgaengig(); }
+    });
+    if (handy.addEventListener) handy.addEventListener("change", zeichneSchritte);
     texteSetzen();
     zeichne();
   });
