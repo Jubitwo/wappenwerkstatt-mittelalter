@@ -87,6 +87,8 @@
     ring:   { name: "Ring", plural: "Ringe", dativPlural: "Ringen", genus: "m", pfad: "M0 -17A17 17 0 1 1 0 17A17 17 0 1 1 0 -17ZM0 -10A10 10 0 1 0 0 10A10 10 0 1 0 0 -10Z" }
   };
 
+  Object.keys(FIGUREN).forEach(k => { FIGUREN[k].key = k; });
+
   const HELMZIER = {
     keine:   { name: "keine" },
     hoerner: { name: "Büffelhörner" },
@@ -145,6 +147,15 @@
   // Eine Figur zeichnen (Fläche mit Umriss, oder Linie; Augen als Punkte)
   function figurMarkup(fig, x, y, sk, farbe) {
     const hex = (TINKTUREN[farbe] || TINKTUREN.gold).hex;
+    // Historische Vorlage (Wikimedia Commons), falls vorhanden
+    const hist = window.FIGUREN_HIST && window.FIGUREN_HIST[fig.key];
+    if (hist) {
+      const linie = farbe === "schwarz" ? "#9a958c" : "#1d1a17";
+      const akzent = farbe === "rot" ? TINKTUREN.gold.hex : TINKTUREN.rot.hex;
+      const skH = (sk / (fig.skala || 1)) * 1.08;
+      return `<g transform="translate(${x} ${y}) scale(${skH.toFixed(3)})">` +
+        hist.replace(/FARBE/g, hex).replace(/LINIE/g, linie).replace(/AKZENT/g, akzent) + "</g>";
+    }
     const t = `translate(${x} ${y}) scale(${sk})`;
     if (fig.linie) {
       return `<g transform="${t}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${fig.pfad}" stroke="#1d1a17" stroke-width="7.5"/><path d="${fig.pfad}" stroke="${hex}" stroke-width="5"/></g>`;

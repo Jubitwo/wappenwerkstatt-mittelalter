@@ -86,7 +86,7 @@
       el("li", null, "③ Aufgaben"), el("li", null, "④ Merken")));
 
     ziel.append(el("div", { class: "herold-szene" },
-      el("img", { class: "herold", src: "img/herold.svg", alt: "Der Herold", width: "96", height: "112" }),
+      el("img", { class: "herold", src: "img/wiki/herold-portraet.jpg", alt: "Herold im Wappenrock der Grafen von Nassau-Vianden, Buchmalerei um 1490", width: "96", height: "153" }),
       el("div", { class: "sprechblase", role: "note", "aria-label": "Leitfrage" },
         el("strong", { class: "blasen-titel" }, "Der Herold fragt:"), t(s.leitfrage))));
 
@@ -115,14 +115,14 @@
         ziel.append(blatt);
       });
 
-      ziel.append(el("div", { class: "zier", role: "presentation" }));
+      ziel.append(window.Grafiken.zier());
       ziel.append(el("h2", null, "Aufgaben"));
       s.aufgaben.forEach((a, i) => ziel.append(window.Aufgaben.erzeuge(s.id, a, i + 1)));
 
       if (s.merke) {
         const liste = (window.WW.istEinfach() && s.merke.g) ? s.merke.g : s.merke.m;
         ziel.append(el("aside", { class: "merke" },
-          el("img", { class: "herold-mini", src: "img/herold.svg", alt: "", width: "58", height: "68" }),
+          el("img", { class: "herold-mini", src: "img/wiki/herold-portraet.jpg", alt: "", width: "58", height: "93" }),
           el("h3", null, "Das merke ich mir"),
           el("ul", null, liste.map(p => el("li", null, p)))));
       }

@@ -28,7 +28,8 @@ Selbstlernseite Geschichte Kl. 8 (Werkrealschule BW): Ständegesellschaft, Bauer
 - Neue Rasterbilder werden vom Skript automatisch auf die Breite aus `data/bilder.json` verkleinert (JPEG, Qualität 80).
 
 ## Gestaltung (seit v0.7)
-- Stil: Mittelalter als erwachsener Comic – Panels mit Tuschelinie (`--linie`) und hartem Schatten (`--tusche`), Überschriften Pirata One/Almendra, Fließtext Alegreya; Herold (`img/herold.svg`) als Erzählfigur mit Sprechblase.
+- Stil: Mittelalter als erwachsener Comic – Panels mit Tuschelinie (`--linie`) und hartem Schatten (`--tusche`), Überschriften Pirata One/Almendra, Fließtext Alegreya; Herold = historisches Porträt (`img/wiki/herold-portraet.jpg`, Wappenbuch Nassau-Vianden um 1490) als Erzählfigur mit Sprechblase.
+- Wappenfiguren: historische Vorlagen (`img/figuren/*.svg`, Commons) → `tools/figuren_aufbereiten.py` erzeugt `data/figuren.js` (Platzhalter FARBE/LINIE/AKZENT). Eigene Pfade in `js/wappen.js` nur als Ersatz.
 - Schriften liegen in `fonts/` (SIL OFL). Pirata One und Almendra haben einen geschützten Namen: Dateien NICHT verändern/verkleinern.
 - Keine Fraktur für Lesetexte oder Initialen (Verwechslung I/J).
 

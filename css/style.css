@@ -711,3 +711,19 @@ h1 { text-shadow: 3px 3px 0 var(--bg), 5px 5px 0 rgba(168, 40, 30, .55); }
   content: ""; position: absolute; left: 0; right: 0; top: -62px; height: 58px; pointer-events: none; opacity: .85;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 58' preserveAspectRatio='xMidYMax meet'><path fill='%232b1d12' d='M0 58V44H40V38H46V44H52V38H58V44H64V38H70V44H120V30H126V36H132V30H138V36H144V30H150V44H170V10H176V16H182V10H188V16H194V10H200V0L206 10V16H212V10H218V16H224V10H230V44H250V26H256V32H262V26H268V32H274V26H280V44H330V38H336V44H342V38H348V44H354V38H360V44H400V58Z'/><path fill='%23f2d675' d='M196 22h8v10h-8zM136 40h6v4h-6zM262 36h6v6h-6z'/></svg>") center bottom / contain no-repeat;
 }
+
+/* =====================================================================
+   OPTIK 2.2 – historische Vorlagen: Herold-Porträt, Zierleiste
+   ===================================================================== */
+.herold-szene img.herold {
+  width: 96px; height: auto; object-fit: cover; flex: none;
+  border: 3px solid var(--tusche); border-radius: 48px 48px 6px 6px;
+  box-shadow: 4px 4px 0 var(--tusche); background: #efe3c8; filter: none;
+}
+@media (max-width: 520px) { .herold-szene img.herold { width: 70px; border-radius: 35px 35px 5px 5px; } }
+.merke .herold-mini { border: 2.5px solid var(--tusche); border-radius: 29px 29px 4px 4px; box-shadow: 2px 2px 0 var(--tusche); }
+.held figure.herold-gross { margin: 0 auto; max-width: 300px; }
+.held figure.herold-gross img { max-height: 440px; }
+@media (prefers-reduced-motion: no-preference) { .held figure.herold-gross { transform: rotate(1.2deg); } }
+.zier-hist { text-align: center; margin: 1.8rem 0 1rem; }
+.zier-hist svg { width: min(320px, 90%); height: auto; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.25)); }

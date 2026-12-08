@@ -445,7 +445,15 @@ window.STATIONEN = [
           m: "Mönche und Nonnen lebten in Klöstern. Viele Klöster folgten der Regel des heiligen Benedikt von Nursia aus dem 6. Jahrhundert. Wer eintrat, versprach vor allem Gehorsam gegenüber dem Abt oder der Äbtissin, ein Leben in Besitzlosigkeit und ohne Ehe.\n\nDer Tag war streng eingeteilt: Mehrmals am Tag – sogar in der Nacht – versammelten sich alle zum gemeinsamen Gebet in der Kirche. Dazwischen arbeiteten sie, lasen und lernten. Oft wird das Klosterleben mit „ora et labora“ (bete und arbeite) zusammengefasst. Dieser Spruch steht so allerdings nicht wörtlich in der Benediktsregel.\n\nKlöster waren wichtige Orte: Hier wurden Bücher von Hand abgeschrieben, Kinder unterrichtet, Kranke gepflegt und Reisende aufgenommen. In Kräutergärten wuchsen Heilpflanzen. Für Frauen war das Kloster einer der wenigen Orte, an denen sie lesen, schreiben und eine Gemeinschaft leiten konnten.",
           g: "Mönche und Nonnen lebten im Kloster. Viele lebten nach der Regel des heiligen Benedikt. Sie versprachen: dem Abt oder der Äbtissin gehorchen, nichts besitzen, nicht heiraten.\n\nMehrmals am Tag und sogar in der Nacht beteten sie. Dazwischen arbeiteten und lernten sie. Man sagt dazu: „ora et labora“ – bete und arbeite.\n\nIm Kloster schrieb man Bücher ab, unterrichtete Kinder, pflegte Kranke und nahm Reisende auf."
         },
-        grafik: "kloster"
+        grafik: "kloster",
+        bild: {
+          id: "klosterplan",
+          alt: { m: "Alter Bauplan auf Pergament mit roten Linien: viele rechteckige Gebäude, in der Mitte eine große Kirche, dazwischen lateinische Beschriftungen", g: "Alter Bauplan mit roten Linien: viele Gebäude, in der Mitte eine große Kirche" },
+          unterschrift: {
+            m: "Der St. Galler Klosterplan, gezeichnet zwischen 819 und 826 – wohl im Kloster Reichenau am Bodensee. Er ist der älteste erhaltene Bauplan des Mittelalters und zeigt ein ideales Kloster: Kirche, Kreuzgang, Schlafsaal, Werkstätten, Gärten und Ställe. Vergleiche ihn mit der Zeichnung oben.",
+            g: "Der St. Galler Klosterplan ist etwa 1200 Jahre alt. Er zeigt ein ganzes Kloster: Kirche, Kreuzgang, Gärten und Ställe. Vergleiche ihn mit der Zeichnung oben."
+          }
+        }
       }
     ],
     aufgaben: [
@@ -852,7 +860,15 @@ window.STATIONEN = [
           m: "Der wichtigste Teil eines Wappens ist der Schild. Darauf sind Farben, Teilungen und Figuren zu sehen. Darüber kann das Oberwappen stehen: der Helm, die Helmdecke (ein Tuch in den Farben des Schildes) und die Helmzier, eine Figur oben auf dem Helm – bei Hartmann von Aue aus Station 1 ist es ein Adlerkopf.\n\nWichtig: Rechts und links werden in der Heraldik aus Sicht des Schildträgers bestimmt, der hinter dem Schild steht. „Heraldisch rechts“ ist für uns Betrachter also links.",
           g: "Der wichtigste Teil ist der Schild. Darüber kann ein Helm sein. Am Helm hängt ein Tuch: die Helmdecke. Oben auf dem Helm ist eine Figur: die Helmzier.\n\nAchtung: In der Wappenkunde sind rechts und links vertauscht. Man schaut so, als würde man hinter dem Schild stehen."
         },
-        grafik: "wappenteile"
+        grafik: "wappenteile",
+        bild: {
+          id: "stroehl-t19",
+          alt: { m: "Tafel mit 18 farbigen Wappen: Schilde mit Topfhelmen darüber und fantasievoller Helmzier wie Hörnern, Flügeln, Federn und Tierköpfen", g: "Viele bunte Wappen mit Helmen und Helmzier" },
+          unterschrift: {
+            m: "Wappen aus der Weingartner und der Heidelberger Liederhandschrift (Anfang des 14. Jahrhunderts), nachgezeichnet für den „Heraldischen Atlas“ von Hugo Gerhard Ströhl (1899). Die Weingartner Handschrift ist nach dem Kloster Weingarten benannt. Suche Schild, Helm und Helmzier!",
+            g: "Echte Wappen aus alten Büchern, etwa 700 Jahre alt. Ein Buch heißt nach dem Kloster Weingarten. Finde Schild, Helm und Helmzier!"
+          }
+        }
       },
       {
         art: "text", titel: "Farben und die wichtigste Regel",
@@ -868,7 +884,15 @@ window.STATIONEN = [
           m: "Teilt man den Schild durch gerade Linien, entstehen Heroldsbilder, zum Beispiel geteilt, gespalten, geviert, Balken, Pfahl oder Sparren. Dazu kommen gemeine Figuren: Tiere (besonders häufig Löwe und Adler), Pflanzen (Lilie, Rose), Gegenstände (Schlüssel, Turm, Rad) oder Sterne. Gute Wappen sind einfach: wenige Farben, große Figuren.\n\nManche Wappen spielen auf den Namen an. Sie heißen redende Wappen: Berlin hat einen Bären im Wappen, die Stadt Scheer in Oberschwaben eine Schere.\n\nWappen werden in Worten beschrieben – das heißt Blasonierung. Man nennt zuerst die Farbe des Schildes, dann die Figur und ihre Farbe: „In Blau ein goldener Stern.“",
           g: "Man kann den Schild teilen: oben und unten, links und rechts, mit Streifen oder einem Kreuz. Dazu kommen Figuren: Tiere wie Löwe und Adler, Pflanzen wie die Lilie, Dinge wie Schlüssel oder Turm.\n\nManche Wappen passen zum Namen: Berlin hat einen Bären.\n\nMan beschreibt ein Wappen so: zuerst die Farbe vom Schild, dann die Figur. Zum Beispiel: „In Blau ein goldener Stern.“"
         },
-        grafik: "heroldsbilder"
+        grafik: "heroldsbilder",
+        bild: {
+          id: "stroehl-t21",
+          alt: { m: "Tafel mit 20 farbigen Wappen, darauf unter anderem Adler, Hahn, Schwan, Pferd, Lilie, Rose, ein Turm und ein Baum; über den Schilden Helme mit Helmzier und alte Namensbeschriftungen", g: "Viele bunte Wappen mit Tieren, Blumen und einem Turm" },
+          unterschrift: {
+            m: "Wappen aus der Zürcher Wappenrolle (um 1340), nachgezeichnet von Hugo Gerhard Ströhl (1899). Welche gemeinen Figuren erkennst du? Tipp: Adler, Schwan, Pferd, Lilie, Rose, Turm …",
+            g: "Wappen aus der Zürcher Wappenrolle (um 1340). Welche Tiere und Dinge findest du?"
+          }
+        }
       }
     ],
     aufgaben: [

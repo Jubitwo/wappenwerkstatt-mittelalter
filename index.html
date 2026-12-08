@@ -7,8 +7,8 @@
   <title>Wappenwerkstatt – Leben im Mittelalter</title>
   <meta name="description" content="Selbstlernseite Geschichte Klasse 8: Ständegesellschaft, Bauern, Kirche, Ritter, Burg und Heraldik – mit eigenem Wappenkonfigurator.">
   <link rel="icon" href="img/schild.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=0.7.1">
-  <script src="js/app.js?v=0.7.1"></script>
+  <link rel="stylesheet" href="css/style.css?v=0.7.2">
+  <script src="js/app.js?v=0.7.2"></script>
 </head>
 <body>
   <header class="kopf">
@@ -28,11 +28,14 @@
         <h1>Wappenwerkstatt</h1>
         <p class="unterzeile">Leben im Mittelalter – Ritter, Burgen, Bauern und Kirche</p>
         <div class="herold-szene">
-          <img class="herold" src="img/herold.svg" alt="Der Herold, ein Mann mit rotem Hut und rot-goldenem Wappenrock" width="96" height="112">
+          <img class="herold" src="img/wiki/herold-portraet.jpg" alt="Herold im Wappenrock der Grafen von Nassau-Vianden, Buchmalerei um 1490" width="96" height="153">
           <div class="sprechblase"><strong class="blasen-titel">Der Herold spricht:</strong><span id="einleitung"></span></div>
         </div>
       </div>
-      <img class="herold-fanfare" src="img/herold-fanfare.svg" alt="Der Herold bläst die Fanfare; am Instrument hängt ein rotes Banner mit Wappen" width="330" height="210">
+      <figure class="bild herold-gross">
+        <img src="img/wiki/herold-nassau-vianden.jpg" alt="Buchmalerei: Ein Herold im rot-blauen Wappenrock mit goldenen Löwen zieht grüßend seinen Hut; in der anderen Hand hält er einen weißen Stab" width="300" height="436">
+        <figcaption>Ein echter Herold: Der Herold der Grafen von Nassau-Vianden in ihrem Wappenrock, gemalt um 1485–1495 in ihrem Wappenbuch. <span class="nachweis">Bild: gemeinfrei · <a href="bildnachweis.html#herold-nassau">Quelle</a></span></figcaption>
+      </figure>
     </section>
 
     <h2>So arbeitest du</h2>
@@ -64,8 +67,9 @@
     </footer>
   </main>
 
-  <script src="data/stationen.js?v=0.7.1"></script>
-  <script src="js/wappen.js?v=0.7.1"></script>
+  <script src="data/stationen.js?v=0.7.2"></script>
+  <script src="data/figuren.js?v=0.7.2"></script>
+  <script src="js/wappen.js?v=0.7.2"></script>
   <script>
     (function () {
       const { el, t } = WW;
