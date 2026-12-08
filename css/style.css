@@ -86,9 +86,7 @@ img, svg { max-width: 100%; }
 /* ---------- Kopfleiste ---------- */
 .kopf {
   position: sticky; top: 0; z-index: 10;
-  background: var(--bg); /* Fallback für ältere iPads */
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--bg); /* deckend, ohne Weichzeichner: kein Schleier beim Scrollen */
   border-bottom: 3px double var(--rahmen);
 }
 .kopf-innen {
@@ -655,7 +653,7 @@ body {
 .kopf::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -15px; height: 11px; pointer-events: none;
   background: linear-gradient(90deg, #23170e 0 58%, transparent 58% 100%) 0 0 / 26px 11px repeat-x;
-  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .35));
+  box-shadow: none; /* kein Filter an der mitlaufenden Kopfleiste (Safari zeichnet sonst verzögert) */
 }
 .wrap { padding-top: .4rem; }
 
@@ -724,12 +722,5 @@ h1 { text-shadow: 3px 3px 0 var(--bg), 5px 5px 0 rgba(168, 40, 30, .55); }
 .zier-hist { text-align: center; margin: 1.8rem 0 1rem; }
 .zier-hist svg { width: min(320px, 90%); height: auto; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.25)); }
 
-/* Abgedunkelter Rand (Vignette) als eigene, fest stehende Ebene.
-   Vorher war sie ein Hintergrund mit „background-attachment: fixed“ –
-   das wird beim Scrollen (v. a. Safari/iPad) verzögert neu gezeichnet und rutschte als Schleier nach. */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  top: 0; right: 0; bottom: 0; left: 0; /* Ersatz für ältere iPads ohne „inset“ */
-  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(70, 40, 10, .30) 100%);
-}
-@media print { body::before { display: none; } }
+/* Keine Randabdunklung mehr: Als feste Ebene (und vorher als „fixed“-Hintergrund) rutschte sie
+   auf iPad/iPhone beim Scrollen als dunkler Schleier nach (Adressleiste ändert die Fensterhöhe). */
