@@ -433,3 +433,206 @@ fieldset.schritt.eingeklappt { padding-top: .4rem; padding-bottom: .4rem; }
 .wappen-karte { display: flex; gap: 1rem; align-items: center; text-align: left; }
 .wappen-karte h3 { margin-top: 0; }
 .wappen-mini svg { display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+
+/* =====================================================================
+   OPTIK 2.0 – Mittelalter als Comic (Graphic Novel)
+   Schriften: Pirata One, Almendra (SIL OFL, unverändert),
+   Alegreya (SIL OFL, verkleinert). Lizenzen: fonts/OFL-*.txt
+   ===================================================================== */
+@font-face { font-family: "WW Titel"; src: url("../fonts/PirataOne-Regular.ttf") format("truetype"); font-display: swap; unicode-range: U+0000-0025, U+0027-FFFF; }
+@font-face { font-family: "WW Titel"; src: url("../fonts/Almendra-Bold.ttf") format("truetype"); font-display: swap; unicode-range: U+0026; }
+@font-face { font-family: "WW Zwischen"; src: url("../fonts/Almendra-Bold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "WW Text"; src: url("../fonts/alegreya.woff") format("woff"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "WW Text"; src: url("../fonts/alegreya-italic.woff") format("woff"); font-weight: 400 900; font-style: italic; font-display: swap; }
+
+:root {
+  --schrift: "WW Text", "Palatino Linotype", Palatino, Georgia, serif;
+  --titel: "WW Titel", "WW Zwischen", Georgia, serif;
+  --zwischen: "WW Zwischen", Georgia, serif;
+  --bg: #e9d8b0;
+  --bg-tief: #dcc596;
+  --karte: #f7ecd2;
+  --linie: #1d1a17;          /* Tuschelinie */
+  --tusche: #1d1a17;         /* harter Comic-Schatten */
+  --blase: #fffaf0;          /* Sprechblase */
+  --erzaehl: #f2d675;        /* gelber Erzählkasten */
+}
+:root[data-theme="dunkel"] {
+  --bg: #15110d; --bg-tief: #0e0b08; --karte: #2a2219;
+  --linie: #b8943e; --tusche: #000; --blase: #322819; --erzaehl: #4a3b17;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="hell"]) {
+    --bg: #15110d; --bg-tief: #0e0b08; --karte: #2a2219;
+    --linie: #b8943e; --tusche: #000; --blase: #322819; --erzaehl: #4a3b17;
+  }
+}
+
+body {
+  font-size: 1.14rem;
+  background-image:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(70, 40, 10, .30) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.1 0 0 0 0.11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-attachment: fixed, scroll;
+}
+
+/* ---------- Überschriften ---------- */
+h1 {
+  font-family: var(--titel); font-weight: normal; letter-spacing: .01em;
+  font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05;
+  text-shadow: 3px 3px 0 rgba(168, 40, 30, .28);
+}
+h2 {
+  font-family: var(--titel); font-weight: normal; font-variant: normal; letter-spacing: .02em;
+  display: inline-block; font-size: 1.6rem; margin: 2.2rem 0 .8rem;
+  background: var(--rot); color: #fbf3df; padding: .15rem 1.8rem .2rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+  filter: drop-shadow(3px 3px 0 var(--tusche));
+}
+h3 { font-family: var(--zwischen); font-weight: bold; letter-spacing: .01em; }
+.unterzeile { font-size: 1.08rem; }
+
+/* Große Fraktur-Initiale */
+/* Buchmalerei-Initiale: roter Buchstabe auf goldenem Feld (gut lesbar) */
+.blatt.initiale > p:first-of-type::first-letter {
+  font-family: var(--titel); font-weight: normal;
+  float: left; font-size: 2.9em; line-height: 1; color: #a8281e;
+  background: #f2d675; border: 2.5px solid #1d1a17; box-shadow: 3px 3px 0 #1d1a17;
+  padding: .02em .16em .08em; margin: .1em .35em .05em 0;
+}
+
+/* ---------- Kopf- und Fußleiste: dunkles Lederband ---------- */
+.kopf {
+  background: #2b1d12;
+  background: linear-gradient(#3a2716, #23170e);
+  border-bottom: 4px solid #c99a1e;
+  box-shadow: 0 3px 0 var(--tusche), 0 8px 16px rgba(0, 0, 0, .25);
+}
+.marke { color: #f3e6c8; font-family: var(--titel); font-weight: normal; font-size: 1.45rem; letter-spacing: .02em; }
+.kopf .knopf { background: #f3e6c8; color: #2b2118; border-color: #c99a1e; box-shadow: 2px 2px 0 #000; }
+.kopf .knopf[aria-pressed="true"] { background: var(--rot); color: #fff; }
+.fuss { border-top: 4px solid #c99a1e; }
+
+/* ---------- Comic-Panels ---------- */
+.blatt {
+  background: var(--karte);
+  border: 3px solid var(--linie);
+  outline: none;
+  border-radius: 4px 12px 5px 10px;
+  box-shadow: 6px 6px 0 var(--tusche);
+  margin: 1.1rem 0 1.4rem;
+}
+.weg a {
+  border: 3px solid var(--linie); border-radius: 4px 12px 5px 10px;
+  box-shadow: 5px 5px 0 var(--tusche); transition: transform .12s, box-shadow .12s;
+}
+.weg a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--tusche); border-color: var(--linie); }
+.weg .titel { font-family: var(--zwischen); font-size: 1.1rem; }
+.siegel { font-family: var(--titel); font-weight: normal; font-size: 1.5rem; }
+
+/* ---------- Knöpfe im Comic-Stil ---------- */
+.knopf {
+  border: 3px solid var(--linie); border-radius: 8px; font-weight: bold;
+  box-shadow: 3px 3px 0 var(--tusche); transition: transform .08s, box-shadow .08s;
+}
+.knopf:hover { border-color: var(--linie); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tusche); }
+.knopf:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tusche); }
+.knopf.haupt { background: var(--rot); border-color: var(--linie); color: #fbf3df; }
+.knopf.leise { box-shadow: none; border-width: 2px; }
+
+/* ---------- Herold mit Sprechblase ---------- */
+.herold-szene { display: flex; align-items: flex-end; gap: .4rem; margin: 1.2rem 0 1.4rem; }
+.herold-szene .herold { flex: none; width: 96px; height: auto; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.2)); }
+.sprechblase {
+  position: relative; flex: 1; background: var(--blase); color: var(--tinte);
+  border: 3px solid var(--linie); border-radius: 22px; padding: .9rem 1.1rem;
+  box-shadow: 5px 5px 0 var(--tusche); margin-bottom: 2.2rem; font-size: 1.12rem;
+}
+.sprechblase::before, .sprechblase::after {
+  content: ""; position: absolute; left: -22px; bottom: 12px; border-style: solid;
+}
+.sprechblase::before { border-width: 12px 24px 12px 0; border-color: transparent var(--linie) transparent transparent; }
+.sprechblase::after { left: -16px; bottom: 15px; border-width: 9px 19px 9px 0; border-color: transparent var(--blase) transparent transparent; }
+.sprechblase strong.blasen-titel { display: block; font-family: var(--zwischen); color: var(--akzent); font-size: .95rem; letter-spacing: .04em; margin-bottom: .2rem; }
+@media (max-width: 520px) {
+  .herold-szene .herold { width: 66px; }
+  .sprechblase { font-size: 1.04rem; padding: .7rem .9rem; }
+}
+/* alte Leitfrage-Box im neuen Stil (falls noch verwendet) */
+.leitfrage { border: 3px solid var(--linie); border-left-width: 8px; border-left-color: var(--akzent); box-shadow: 5px 5px 0 var(--tusche); border-radius: 4px 12px 5px 10px; }
+
+/* ---------- Bilder als Panels, Unterschrift als Erzählkasten ---------- */
+figure.bild img { border: 4px solid var(--tusche); border-radius: 3px; box-shadow: 6px 6px 0 var(--tusche); }
+figure.bild figcaption {
+  background: var(--erzaehl); color: var(--tinte); border: 2.5px solid var(--linie);
+  padding: .5rem .7rem; margin: 1rem .2rem 0; box-shadow: 3px 3px 0 var(--tusche);
+  font-style: italic; font-size: .95rem;
+}
+figure.bild figcaption .nachweis { font-style: normal; }
+
+/* ---------- Merkkasten als Urkunde mit Siegel ---------- */
+.merke {
+  position: relative; border: 3px solid var(--linie); border-radius: 4px 12px 5px 10px;
+  box-shadow: 6px 6px 0 var(--tusche); padding-right: 3.6rem;
+  background-image: linear-gradient(90deg, rgba(201, 154, 30, .16), transparent 40%);
+}
+.merke h3 { font-family: var(--titel); font-weight: normal; font-variant: normal; font-size: 1.5rem; }
+.merke::after {
+  content: "✔"; position: absolute; right: .8rem; top: .8rem; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-weight: bold;
+  background: radial-gradient(circle at 35% 30%, #d0483a, #8e1d14 70%);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.18), 2px 2px 0 var(--tusche);
+}
+
+/* ---------- Aufgaben ---------- */
+.aufgabe .nr {
+  background: var(--blau); color: #fff; font-family: var(--zwischen); font-weight: bold; padding: .1rem .7rem;
+  border: 2px solid var(--linie); border-radius: 4px; box-shadow: 2px 2px 0 var(--tusche);
+}
+.etikett { border: 2px solid var(--linie); font-weight: bold; color: var(--tinte); background: var(--bg); }
+.aufgabe.richtig { border-color: var(--ok); box-shadow: 6px 6px 0 var(--ok); }
+.option, .kaertchen, .reihe li, .luecke, select.luecke, textarea, .textfeld, .korb { border-color: var(--linie); }
+.option, .kaertchen { border-width: 2.5px; box-shadow: 2px 2px 0 var(--tusche); }
+.option:active, .kaertchen:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--tusche); }
+.option.ist-richtig { border-color: var(--ok); }
+.option.ist-falsch { border-color: var(--fehler); }
+.rueckmeldung { border-width: 2.5px !important; box-shadow: 3px 3px 0 var(--tusche); font-size: 1.05rem; }
+.rueckmeldung.gut strong:first-child { font-family: var(--titel); font-weight: normal; font-size: 1.3rem; letter-spacing: .02em; }
+.rueckmeldung.schlecht strong:first-child { font-family: var(--titel); font-weight: normal; font-size: 1.3rem; }
+.korb { border-width: 2.5px; }
+.korb h4 { font-family: var(--zwischen); font-variant: normal; }
+
+/* ---------- Stationskopf ---------- */
+.stationskopf {
+  background: var(--karte); border: 3px solid var(--linie); border-radius: 4px 12px 5px 10px;
+  box-shadow: 6px 6px 0 var(--tusche); padding: .8rem 1rem; margin-top: 1.4rem;
+  background-image: radial-gradient(rgba(29, 26, 23, .13) 1.2px, transparent 1.4px);
+  background-size: 7px 7px;
+}
+.stationskopf h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); }
+.stationskopf .unterzeile { color: var(--tinte); }
+.ablauf li { border: 2px solid var(--linie); font-weight: bold; background: var(--karte); }
+
+/* ---------- Konfigurator ---------- */
+fieldset.schritt { border: 3px solid var(--linie); }
+fieldset.schritt legend { font-family: var(--zwischen); font-variant: normal; font-size: 1.2rem; background: var(--karte); padding: .1rem .5rem; border: 2px solid var(--linie); border-radius: 6px; }
+.kachel { border: 2.5px solid var(--linie); box-shadow: 2px 2px 0 var(--tusche); }
+.kachel[aria-pressed="true"] { border-color: var(--akzent); box-shadow: 3px 3px 0 var(--akzent); outline: none; }
+.checkliste li { border-width: 2px; border-color: var(--linie); }
+.konfigurator-hinweis { border: 3px dashed var(--linie); }
+
+/* Zierleiste kräftiger */
+.zier { height: 18px; opacity: 1; }
+
+/* Druck: Comic-Effekte weg */
+@media print {
+  .blatt, .merke, figure.bild img, .sprechblase { box-shadow: none !important; }
+  h2 { background: none; color: #000; filter: none; clip-path: none; padding: 0; }
+}
+
+/* Tabellen auf dem Handy nicht zu breit */
+.grafik { overflow-x: auto; }
+@media (max-width: 520px) {
+  table.dreifelder { font-size: .82rem; }
+  table.dreifelder th, table.dreifelder td { padding: .4rem .15rem; }
+}

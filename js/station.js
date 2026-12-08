@@ -85,7 +85,10 @@
       el("li", null, "⏱ " + (s.dauer || "")), el("li", null, "① Leitfrage"), el("li", null, "② Wissen"),
       el("li", null, "③ Aufgaben"), el("li", null, "④ Merken")));
 
-    ziel.append(el("div", { class: "leitfrage" }, el("strong", null, "Leitfrage"), t(s.leitfrage)));
+    ziel.append(el("div", { class: "herold-szene" },
+      el("img", { class: "herold", src: "img/herold.svg", alt: "Der Herold", width: "96", height: "112" }),
+      el("div", { class: "sprechblase", role: "note", "aria-label": "Leitfrage" },
+        el("strong", { class: "blasen-titel" }, "Der Herold fragt:"), t(s.leitfrage))));
 
     if (s.status === "geplant" || !s.bloecke) {
       ziel.append(el("div", { class: "blatt" },

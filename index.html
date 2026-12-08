@@ -7,8 +7,8 @@
   <title>Wappenwerkstatt – Leben im Mittelalter</title>
   <meta name="description" content="Selbstlernseite Geschichte Klasse 8: Ständegesellschaft, Bauern, Kirche, Ritter, Burg und Heraldik – mit eigenem Wappenkonfigurator.">
   <link rel="icon" href="img/schild.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=0.6">
-  <script src="js/app.js?v=0.6"></script>
+  <link rel="stylesheet" href="css/style.css?v=0.7">
+  <script src="js/app.js?v=0.7"></script>
 </head>
 <body>
   <header class="kopf">
@@ -27,8 +27,9 @@
       <div>
         <h1>Wappenwerkstatt</h1>
         <p class="unterzeile">Leben im Mittelalter – Ritter, Burgen, Bauern und Kirche</p>
-        <div class="blatt initiale">
-          <p id="einleitung"></p>
+        <div class="herold-szene">
+          <img class="herold" src="img/herold.svg" alt="Der Herold, ein Mann mit rotem Hut und rot-goldenem Wappenrock" width="96" height="112">
+          <div class="sprechblase"><strong class="blasen-titel">Der Herold spricht:</strong><span id="einleitung"></span></div>
         </div>
       </div>
       <img class="wappen-gross" src="img/schild.svg" alt="Beispielwappen: in Rot ein goldener Sparren, darüber ein silberner Stern" width="180" height="216">
@@ -38,7 +39,7 @@
     <div class="blatt">
       <ol>
         <li>Bearbeite die Stationen der Reihe nach. Jede Station passt in etwa eine Unterrichtsstunde.</li>
-        <li>Lies zuerst die <strong>Leitfrage</strong> und die Infotexte. Dann löst du die Aufgaben.</li>
+        <li>Lies zuerst die <strong>Leitfrage</strong> des Herolds und die Infotexte. Dann löst du die Aufgaben.</li>
         <li>Mit <strong>💡 Tipp</strong> bekommst du Hilfe. Nach zwei Fehlversuchen kannst du dir die Lösung ansehen.</li>
         <li>Aufgaben mit <span class="etikett">Heft / Papier</span> erledigst du im Heft. Danach setzt du den Haken.</li>
         <li>Am Ende gestaltest du in der <strong>Wappenwerkstatt</strong> dein eigenes Wappen.</li>
@@ -63,14 +64,14 @@
     </footer>
   </main>
 
-  <script src="data/stationen.js?v=0.6"></script>
-  <script src="js/wappen.js?v=0.6"></script>
+  <script src="data/stationen.js?v=0.7"></script>
+  <script src="js/wappen.js?v=0.7"></script>
   <script>
     (function () {
       const { el, t } = WW;
       const EINLEITUNG = {
-        m: "Vor fast 900 Jahren tauchten auf den Schilden der Ritter die ersten Wappen auf. Doch wer waren diese Ritter? Wie lebten die Bauern, die den größten Teil der Menschen ausmachten? Und welche Rolle spielte die Kirche? In acht Stationen reist du ins Mittelalter. Am Ende gestaltest du dein eigenes Wappen – nach den echten Regeln der Wappenkunde.",
-        g: "Vor fast 900 Jahren gab es die ersten Wappen. Ritter trugen sie auf ihren Schilden. In acht Stationen lernst du das Mittelalter kennen: Ritter, Bauern, Burgen und die Kirche. Am Ende machst du dein eigenes Wappen."
+        m: "Sei gegrüßt! Ich bin der Herold – ich kenne jedes Wappen im Land. Vor fast 900 Jahren tauchten auf den Schilden der Ritter die ersten Wappen auf. Doch wer waren diese Ritter? Wie lebten die Bauern, die den größten Teil der Menschen ausmachten? Und welche Rolle spielte die Kirche? In acht Stationen führe ich dich durchs Mittelalter. Am Ende gestaltest du dein eigenes Wappen – nach den echten Regeln der Wappenkunde.",
+        g: "Hallo! Ich bin der Herold. Ich kenne alle Wappen. Die ersten Wappen gab es vor fast 900 Jahren. Ritter trugen sie auf ihren Schilden. In acht Stationen zeige ich dir das Mittelalter: Ritter, Bauern, Burgen und die Kirche. Am Ende machst du dein eigenes Wappen."
       };
       function zeichne() {
         document.getElementById("einleitung").textContent = t(EINLEITUNG);

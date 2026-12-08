@@ -7,8 +7,8 @@
   <meta name="description" content="Wappenwerkstatt: Selbstlernseite Geschichte Klasse 8 zu Ständegesellschaft, Rittern, Burgen, Bauern, Kirche und Heraldik – mit Wappenkonfigurator.">
   <title>Wappenkonfigurator – Wappenwerkstatt</title>
   <link rel="icon" href="img/schild.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=0.6">
-  <script src="js/app.js?v=0.6"></script>
+  <link rel="stylesheet" href="css/style.css?v=0.7">
+  <script src="js/app.js?v=0.7"></script>
 </head>
 <body>
   <header class="kopf">
@@ -24,7 +24,10 @@
 
   <main class="wrap konf-wrap">
     <h1>Wappenkonfigurator</h1>
-    <p class="unterzeile" id="konf-intro"></p>
+    <div class="herold-szene">
+      <img class="herold" src="img/herold.svg" alt="Der Herold" width="96" height="112">
+      <div class="sprechblase"><strong class="blasen-titel">Der Herold spricht:</strong><span id="konf-intro"></span></div>
+    </div>
 
     <div class="konf-grid">
       <!-- Vorschau -->
@@ -93,7 +96,7 @@
   <!-- Druckansicht (nur beim Drucken sichtbar) -->
   <section id="druck" class="nur-druck" aria-hidden="true"></section>
 
-  <script src="js/wappen.js?v=0.6"></script>
-  <script src="js/konfigurator.js?v=0.6"></script>
+  <script src="js/wappen.js?v=0.7"></script>
+  <script src="js/konfigurator.js?v=0.7"></script>
 </body>
 </html>

@@ -27,5 +27,10 @@ Selbstlernseite Geschichte Kl. 8 (Werkrealschule BW): Ständegesellschaft, Bauer
 - Moderne CSS-Funktionen (z. B. `color-mix`) immer mit einfacher Ersatz-Angabe davor (ältere iPads).
 - Neue Rasterbilder werden vom Skript automatisch auf die Breite aus `data/bilder.json` verkleinert (JPEG, Qualität 80).
 
+## Gestaltung (seit v0.7)
+- Stil: Mittelalter als erwachsener Comic – Panels mit Tuschelinie (`--linie`) und hartem Schatten (`--tusche`), Überschriften Pirata One/Almendra, Fließtext Alegreya; Herold (`img/herold.svg`) als Erzählfigur mit Sprechblase.
+- Schriften liegen in `fonts/` (SIL OFL). Pirata One und Almendra haben einen geschützten Namen: Dateien NICHT verändern/verkleinern.
+- Keine Fraktur für Lesetexte oder Initialen (Verwechslung I/J).
+
 ## Planung
 Ausführlicher Plan: Claude-Projekt „Repositorys auf Github verwalten“, Dokument `wappenwerkstatt-mittelalter-plan.md`.
