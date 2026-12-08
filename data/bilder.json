@@ -43,6 +43,120 @@
       "titel": "File:William the Conqueror (TFA).jpg",
       "datei": "img/wiki/bayeux-wilhelm.jpg",
       "breite": 750
+    },
+    {
+      "id": "fig-loewe",
+      "titel": "File:Meuble héraldique Lion.svg",
+      "datei": "img/figuren/loewe.svg",
+      "original": true
+    },
+    {
+      "id": "fig-adler",
+      "titel": "File:Meuble héraldique Aigle Medieval 1.svg",
+      "datei": "img/figuren/adler.svg",
+      "original": true
+    },
+    {
+      "id": "fig-lilie",
+      "titel": "File:Meuble héraldique Fleur de lis ancien.svg",
+      "datei": "img/figuren/lilie.svg",
+      "original": true
+    },
+    {
+      "id": "fig-pferd",
+      "titel": "File:Meuble héraldique Cheval passant.svg",
+      "datei": "img/figuren/pferd.svg",
+      "original": true
+    },
+    {
+      "id": "fig-hirschstange",
+      "titel": "File:Meuble héraldique Demi-ramure de cerf.svg",
+      "datei": "img/figuren/hirschstange.svg",
+      "original": true
+    },
+    {
+      "id": "fig-turm",
+      "titel": "File:Meuble héraldique Tour crénelée 1.svg",
+      "datei": "img/figuren/turm.svg",
+      "original": true
+    },
+    {
+      "id": "fig-schluessel",
+      "titel": "File:Meuble héraldique - Clé.svg",
+      "datei": "img/figuren/schluessel.svg",
+      "original": true
+    },
+    {
+      "id": "fig-schwert",
+      "titel": "File:Meuble héraldique Epée droite.svg",
+      "datei": "img/figuren/schwert.svg",
+      "original": true
+    },
+    {
+      "id": "fig-rad",
+      "titel": "File:Meuble héraldique Roue à 8 rais.svg",
+      "datei": "img/figuren/rad.svg",
+      "original": true
+    },
+    {
+      "id": "fig-krone",
+      "titel": "File:Meuble héraldique Couronne.svg",
+      "datei": "img/figuren/krone.svg",
+      "original": true
+    },
+    {
+      "id": "fig-baum",
+      "titel": "File:Meuble héraldique Arbre.svg",
+      "datei": "img/figuren/baum.svg",
+      "original": true
+    },
+    {
+      "id": "fig-fisch",
+      "titel": "File:Meuble héraldique - Poisson.svg",
+      "datei": "img/figuren/fisch.svg",
+      "original": true
+    },
+    {
+      "id": "fig-kreuz",
+      "titel": "File:Meuble héraldique Croix pattée.svg",
+      "datei": "img/figuren/kreuz.svg",
+      "original": true
+    },
+    {
+      "id": "fig-rose",
+      "titel": "File:Rose héraldique rouge.svg",
+      "datei": "img/figuren/rose.svg",
+      "original": true
+    },
+    {
+      "id": "fig-baer",
+      "titel": "File:Meuble héraldique ours dansant.svg",
+      "datei": "img/figuren/baer.svg",
+      "original": true
+    },
+    {
+      "id": "herold-nassau",
+      "titel": "File:Portret van de heraut Nassau-Vianden - Portrait of the herald of Nassau-Vianden - Wapenboek Nassau-Vianden - KB 1900 A 016, folium 01v.jpg",
+      "datei": "img/wiki/herold-nassau-vianden.jpg",
+      "breite": 900
+    },
+    {
+      "id": "stroehl-t19",
+      "titel": "File:Ströhl Heraldischer Atlas t19 3.jpg",
+      "datei": "img/wiki/stroehl-tafel-19.jpg",
+      "breite": 1000
+    },
+    {
+      "id": "stroehl-t21",
+      "titel": "File:Ströhl Heraldischer Atlas t21 2.jpg",
+      "datei": "img/wiki/stroehl-tafel-21.jpg",
+      "breite": 1000
+    },
+    {
+      "id": "klosterplan",
+      "titel": "File:Klosterplan St. Gallen Cod. Sang. 1092 recto.jpg",
+      "datei": "img/wiki/klosterplan-st-gallen.jpg",
+      "breite": 896
     }
   ]
 }

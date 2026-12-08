@@ -74,6 +74,10 @@ def main():
                     from PIL import Image
                     bild = Image.open(BytesIO(inhalt)).convert("RGB")
                     max_breite = b.get("breite", 1000)
+                    if b.get("ausschnitt"):
+                        # Ausschnitt in Anteilen der Bildgröße: [links, oben, rechts, unten]
+                        l, o, r, u = b["ausschnitt"]
+                        bild = bild.crop((round(l * bild.width), round(o * bild.height), round(r * bild.width), round(u * bild.height)))
                     if bild.width > max_breite:
                         bild = bild.resize((max_breite, round(bild.height * max_breite / bild.width)), Image.LANCZOS)
                     bild.save(ziel, "JPEG", quality=80, optimize=True, progressive=True)
