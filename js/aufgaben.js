@@ -53,6 +53,7 @@
       el("span", { class: "etikett" }, TYPNAMEN[a.typ] || a.typ),
       status));
     box.append(el("h3", null, t(a.frage)));
+    if (a.bild && window.bildBlock) box.append(window.bildBlock(a.bild));
     if (a.info) box.append(el("p", { class: "hinweis" }, t(a.info)));
     return { box, status };
   }

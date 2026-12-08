@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bildnachweis – Wappenwerkstatt</title>
+  <link rel="icon" href="img/schild.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="marke" href="index.html"><img src="img/schild.svg" alt="" width="30" height="36"> Wappenwerkstatt</a>
+      <div class="kopf-schalter">
+        <button class="knopf" id="schalter-theme" type="button">☾ Dunkel</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Bildnachweis</h1>
+    <p>Alle Fotos und Abbildungen stammen von <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> und stehen unter freien Lizenzen. Die Dateien liegen auf dieser Seite selbst, es werden beim Aufruf keine Daten an Wikimedia übertragen. Eigene Zeichnungen (Schilde, Zeitstrahl, Wappenfiguren) sind selbst erstellt.</p>
+    <div id="liste"></div>
+    <footer class="fuss"><nav><a href="index.html">← Zur Übersicht</a></nav></footer>
+  </main>
+  <script src="data/bildnachweis.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { el } = WW;
+      const ziel = document.getElementById("liste");
+      Object.entries(window.BILDNACHWEIS || {}).forEach(([id, n]) => {
+        ziel.append(el("article", { class: "blatt", id },
+          el("img", { src: n.datei, alt: "", loading: "lazy", style: "max-height:120px;float:right;margin:0 0 .5rem 1rem;border:1px solid var(--rahmen);border-radius:4px" }),
+          el("h3", null, n.titel),
+          el("p", null,
+            el("strong", null, "Urheber: "), n.urheber, el("br"),
+            n.datum ? [el("strong", null, "Entstehung: "), n.datum, el("br")] : null,
+            el("strong", null, "Lizenz: "), n.lizenzUrl ? el("a", { href: n.lizenzUrl }, n.lizenz) : n.lizenz, el("br"),
+            el("strong", null, "Quelle: "), el("a", { href: n.quelle }, "Wikimedia Commons")),
+          el("div", { style: "clear:both" })));
+      });
+    });
+  </script>
+</body>
+</html>

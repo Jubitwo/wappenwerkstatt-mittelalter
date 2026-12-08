@@ -47,14 +47,26 @@
       el("figcaption", null, "Die Grenzen der Abschnitte sind ungefähre Angaben. Auf dem Handy kannst du den Zeitstrahl seitlich wischen."));
   }
 
-  function bildBlock(bild) {
-    if (bild.platzhalter) {
-      return el("div", { class: "hinweis", style: "border:1px dashed var(--rahmen);border-radius:8px;padding:1.2rem;text-align:center;margin-top:.8rem" }, "🖼 " + bild.platzhalter);
-    }
-    return el("figure", null,
-      el("img", { src: bild.src, alt: bild.alt || "", loading: "lazy" }),
-      el("figcaption", null, bild.unterschrift || "", bild.quelle ? el("span", null, " · Bild: ", el("a", { href: "bildnachweis.html" }, bild.quelle)) : null));
+  function platzhalter(text) {
+    return el("div", { class: "bild-platzhalter hinweis" }, "🖼 " + text);
   }
+
+  // Bild mit Unterschrift und Kurz-Nachweis (ausführlich auf bildnachweis.html)
+  function bildBlock(bild) {
+    if (bild.platzhalter) return platzhalter(bild.platzhalter);
+    const n = (window.BILDNACHWEIS || {})[bild.id];
+    if (!n) return platzhalter("Bild folgt");
+    const img = el("img", { src: n.datei, alt: t(bild.alt), loading: "lazy", decoding: "async" });
+    const fig = el("figure", { class: "bild" + (bild.klein ? " klein" : "") },
+      img,
+      el("figcaption", null, t(bild.unterschrift), " ",
+        el("span", { class: "nachweis" }, "Bild: " + n.urheber + " · " + n.lizenz + " · ",
+          el("a", { href: "bildnachweis.html#" + bild.id }, "Quelle"))));
+    // Falls die Datei (noch) fehlt: Platzhalter statt kaputtem Bild
+    img.addEventListener("error", () => fig.replaceWith(platzhalter("Bild wird gerade geladen: " + t(bild.alt))));
+    return fig;
+  }
+  window.bildBlock = bildBlock;
 
   function zeichne() {
     const s = aktuelleStation();

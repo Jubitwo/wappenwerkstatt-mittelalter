@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""
+Lädt die in data/bilder.json eingetragenen Bilder von Wikimedia Commons
+ins Repository (img/...) und schreibt die Bildnachweise nach data/bildnachweis.js.
+
+- Nur freie Lizenzen werden übernommen (gemeinfrei, CC0, CC BY, CC BY-SA).
+- Läuft ohne Zusatzpakete (nur Python-Standardbibliothek).
+  Optional: Pillow für die Umwandlung PNG -> JPG ("alsJpg").
+
+Aufruf (im Repository-Ordner):  python3 tools/bilder_holen.py
+"""
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+API = "https://commons.wikimedia.org/w/api.php"
+AGENT = "Wappenwerkstatt-Schulprojekt/1.0 (https://github.com/Jubitwo/wappenwerkstatt-mittelalter)"
+ERLAUBT = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [0-9.]+( [a-z]+)?|cc by(-sa)?)", re.I)
+
+
+def holen(url):
+    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def ohne_html(text):
+    text = re.sub(r"<div[^>]*display:\s*none[^>]*>.*?</div>", "", text or "", flags=re.S)
+    text = re.sub(r"<span[^>]*display:\s*none[^>]*>.*?</span>", "", text, flags=re.S)
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+
+
+def info(titel, breite):
+    params = {
+        "action": "query", "format": "json", "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata", "iiextmetadatalanguage": "de",
+        "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|DateTimeOriginal|Credit",
+        "titles": titel,
+    }
+    if breite:
+        params["iiurlwidth"] = str(breite)
+    daten = json.loads(holen(API + "?" + urllib.parse.urlencode(params)))
+    seite = next(iter(daten["query"]["pages"].values()))
+    if "imageinfo" not in seite:
+        raise RuntimeError("Datei nicht gefunden: " + titel)
+    return seite["imageinfo"][0]
+
+
+def main():
+    with open(os.path.join(WURZEL, "data", "bilder.json"), encoding="utf-8") as f:
+        liste = json.load(f)["bilder"]
+
+    nachweise, fehler = {}, []
+    for b in liste:
+        try:
+            ii = info(b["titel"], None if b.get("original") else b.get("breite", 1000))
+            meta = ii.get("extmetadata", {})
+            lizenz = ohne_html(meta.get("LicenseShortName", {}).get("value", ""))
+            if not ERLAUBT.match(lizenz):
+                raise RuntimeError("Lizenz nicht erlaubt: " + (lizenz or "unbekannt"))
+            url = ii["url"] if b.get("original") else ii.get("thumburl", ii["url"])
+            inhalt = holen(url)
+            ziel = os.path.join(WURZEL, b["datei"])
+            os.makedirs(os.path.dirname(ziel), exist_ok=True)
+            if b.get("alsJpg"):
+                try:
+                    from io import BytesIO
+                    from PIL import Image
+                    bild = Image.open(BytesIO(inhalt)).convert("RGB")
+                    bild.save(ziel, "JPEG", quality=85, optimize=True)
+                except ImportError:
+                    ziel = os.path.splitext(ziel)[0] + os.path.splitext(url.split("?")[0])[1]
+                    b["datei"] = os.path.relpath(ziel, WURZEL)
+                    with open(ziel, "wb") as f:
+                        f.write(inhalt)
+            else:
+                with open(ziel, "wb") as f:
+                    f.write(inhalt)
+            nachweise[b["id"]] = {
+                "datei": b["datei"],
+                "titel": b["titel"].replace("File:", ""),
+                "urheber": ohne_html(meta.get("Artist", {}).get("value", "")) or "unbekannt",
+                "datum": ohne_html(meta.get("DateTimeOriginal", {}).get("value", "")),
+                "lizenz": lizenz,
+                "lizenzUrl": meta.get("LicenseUrl", {}).get("value", ""),
+                "quelle": ii.get("descriptionurl", ""),
+            }
+            print("OK  ", b["id"], "->", b["datei"], "|", lizenz)
+        except Exception as e:  # noqa: BLE001
+            fehler.append(b["id"])
+            print("FEHLER", b["id"], ":", e, file=sys.stderr)
+
+    with open(os.path.join(WURZEL, "data", "bildnachweis.js"), "w", encoding="utf-8") as f:
+        f.write("/* Automatisch erzeugt von tools/bilder_holen.py – nicht von Hand ändern. */\n")
+        f.write("window.BILDNACHWEIS = ")
+        json.dump(nachweise, f, ensure_ascii=False, indent=2)
+        f.write(";\n")
+
+    if fehler:
+        print("Nicht geladen:", ", ".join(fehler), file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

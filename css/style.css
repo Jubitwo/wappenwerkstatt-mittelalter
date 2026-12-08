@@ -197,7 +197,17 @@ h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
 .ablauf li { font-size: .85rem; border: 1px solid var(--rahmen); border-radius: 99px; padding: .1rem .6rem; color: var(--tinte-weich); }
 
 figure { margin: 1rem 0; }
-figcaption { font-size: .85rem; color: var(--tinte-weich); margin-top: .3rem; }
+figcaption { font-size: .9rem; color: var(--tinte-weich); margin-top: .4rem; line-height: 1.45; }
+figure.bild { text-align: center; }
+figure.bild img {
+  display: block; margin: 0 auto; max-height: 70vh; width: auto; max-width: 100%;
+  border: 1px solid var(--rahmen); border-radius: 6px; background: #f4ecd8;
+  box-shadow: 0 3px 10px rgba(0,0,0,.2);
+}
+figure.bild.klein img { max-height: 320px; }
+figure.bild figcaption { text-align: left; }
+.nachweis { display: block; font-size: .8rem; opacity: .85; margin-top: .15rem; }
+.bild-platzhalter { border: 1px dashed var(--rahmen); border-radius: 8px; padding: 1.2rem; text-align: center; margin-top: .8rem; }
 
 .zeitstrahl { overflow-x: auto; padding-bottom: .4rem; }
 .zeitstrahl svg { min-width: 620px; width: 100%; height: auto; }

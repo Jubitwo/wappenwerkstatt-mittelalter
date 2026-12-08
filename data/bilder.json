@@ -1,0 +1,24 @@
+{
+  "_hinweis": "Liste der Wikimedia-Commons-Bilder. Das Skript tools/bilder_holen.py lädt sie nach img/ und schreibt data/bildnachweis.js. Nur freie Lizenzen werden übernommen.",
+  "bilder": [
+    {
+      "id": "landeswappen-bw",
+      "titel": "File:Lesser coat of arms of Baden-Württemberg.svg",
+      "datei": "img/wiki/landeswappen-bw.svg",
+      "original": true
+    },
+    {
+      "id": "manesse-hartmann",
+      "titel": "File:Codex Manesse Hartmann von Aue.jpg",
+      "datei": "img/wiki/manesse-hartmann-von-aue.jpg",
+      "breite": 800
+    },
+    {
+      "id": "zuercher-wappenrolle",
+      "titel": "File:Zürcher Wappenrolle Zürich, Schweizerisches Nationalmuseum, AG 2760.png",
+      "datei": "img/wiki/zuercher-wappenrolle.jpg",
+      "breite": 1280,
+      "alsJpg": true
+    }
+  ]
+}

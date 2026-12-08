@@ -23,6 +23,14 @@ window.STATIONEN = [
         text: {
           m: "Wappen sind dir bestimmt schon oft begegnet: am Rathaus, auf Ortsschildern oder auf der runden Plakette am Autokennzeichen. Auch viele Vereinslogos haben die Form eines Wappens. Ein Wappen ist ein farbiges Zeichen in Form eines Schildes. Es steht für eine Person, eine Familie, eine Stadt oder ein Land. Die Idee stammt aus dem Mittelalter: Die ersten Wappen entstanden im 12. Jahrhundert, also vor fast 900 Jahren.",
           g: "Wappen siehst du an vielen Orten: am Rathaus, am Ortsschild oder am Auto-Kennzeichen. Ein Wappen ist ein Bild auf einem Schild. Es zeigt, zu wem etwas gehört: zu einer Familie, einer Stadt oder einem Land. Die ersten Wappen gab es im Mittelalter. Das war vor fast 900 Jahren, im 12. Jahrhundert."
+        },
+        bild: {
+          id: "zuercher-wappenrolle",
+          alt: { m: "Bemalter Pergamentstreifen mit zwei Reihen farbiger Wappenschilde, darüber Helme mit Helmzier und Namen", g: "Alter Pergamentstreifen mit vielen bunten Wappen" },
+          unterschrift: {
+            m: "Ausschnitt aus der Zürcher Wappenrolle, um 1340 auf Pergament gemalt. Über jedem Schild sitzt ein Helm mit Helmzier, darüber steht der Name, z. B. Böhmen, Ungarn, Österreich, Bayern und Sachsen.",
+            g: "Die Zürcher Wappenrolle wurde um 1340 gemalt. Sie zeigt viele Wappen. Über jedem Schild ist ein Helm."
+          }
         }
       },
       {
@@ -32,7 +40,15 @@ window.STATIONEN = [
           m: "Das Landeswappen von Baden-Württemberg zeigt auf goldenem Grund drei schwarze Löwen übereinander. Dieses Bild geht auf die Staufer zurück. Die Staufer waren eine mächtige Adelsfamilie aus Schwaben. Ihre Stammburg stand auf dem Berg Hohenstaufen bei Göppingen. Im 12. und 13. Jahrhundert stellten die Staufer mehrere Könige und Kaiser, zum Beispiel Friedrich I., genannt „Barbarossa“. In einem Zeichen von heute steckt also ein Stück Mittelalter.",
           g: "Das Wappen von Baden-Württemberg zeigt drei schwarze Löwen auf goldenem Grund. Das Bild kommt von den Staufern. Die Staufer waren eine sehr mächtige Familie im Mittelalter. Ihre Burg stand bei Göppingen. Einige Staufer waren sogar Kaiser. Ein Zeichen von heute kommt also aus dem Mittelalter."
         },
-        bild: { platzhalter: "Bild folgt: Landeswappen Baden-Württemberg (Wikimedia Commons)" }
+        bild: {
+          id: "landeswappen-bw",
+          klein: true,
+          alt: { m: "Kleines Landeswappen von Baden-Württemberg: goldener Schild mit drei schwarzen Löwen, darüber eine Blätterkrone", g: "Wappen von Baden-Württemberg: drei schwarze Löwen auf Gold" },
+          unterschrift: {
+            m: "Das kleine Landeswappen von Baden-Württemberg (seit 1954). Die Krone aus Blättern kam erst in unserer Zeit dazu – die drei Löwen stammen aus dem Mittelalter.",
+            g: "Das Wappen von Baden-Württemberg. Die drei Löwen kommen aus dem Mittelalter."
+          }
+        }
       },
       {
         art: "text",
@@ -107,7 +123,16 @@ window.STATIONEN = [
       {
         id: "a5", typ: "offen",
         frage: { m: "Stelle eine Vermutung auf: Warum brauchten Ritter im Mittelalter überhaupt Wappen?", g: "Was glaubst du: Warum brauchten Ritter ein Wappen?" },
-        info: { m: "Es gibt hier noch kein Richtig oder Falsch. Ob deine Vermutung stimmt, findest du in den Stationen 5 und 7 heraus.", g: "Schreibe deine Idee auf. Später prüfst du, ob sie stimmt." },
+        bild: {
+          id: "manesse-hartmann",
+          klein: true,
+          alt: { m: "Mittelalterliche Buchmalerei: Ritter zu Pferd mit Lanze und Fahne, geschlossenem Helm mit Adlerkopf und blauem Schild mit weißen Adlerköpfen; auch die Pferdedecke zeigt dieses Muster", g: "Bild eines Ritters auf einem Pferd. Sein Helm verdeckt das Gesicht. Auf Schild, Fahne und Pferd sind weiße Adlerköpfe auf Blau." },
+          unterschrift: {
+            m: "Der Dichter und Ritter Hartmann von Aue in der „Manessischen Liederhandschrift“ (Codex Manesse), gemalt zwischen 1305 und 1315 – also rund 100 Jahre nach seinem Leben. Achte auf Helm, Schild, Fahne und Pferdedecke.",
+            g: "Der Ritter Hartmann von Aue. Das Bild wurde vor über 700 Jahren gemalt. Schau dir Helm, Schild und Pferd genau an."
+          }
+        },
+        info: { m: "Schau dir das Bild genau an. Es gibt hier noch kein Richtig oder Falsch. Ob deine Vermutung stimmt, findest du in den Stationen 5 und 7 heraus.", g: "Schau dir das Bild an. Schreibe deine Idee auf. Später prüfst du, ob sie stimmt." },
         kriterien: [
           { m: "Ritter trugen Helme, die das Gesicht fast ganz verdeckten. Man konnte sie daran nicht erkennen.", g: "Der Helm verdeckte das Gesicht. Man konnte den Ritter nicht erkennen." },
           { m: "Im Kampf und beim Turnier musste man Freund und Gegner unterscheiden können.", g: "Im Kampf musste man wissen: Wer ist Freund, wer ist Feind?" },

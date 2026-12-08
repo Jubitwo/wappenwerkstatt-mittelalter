@@ -1,0 +1,35 @@
+name: Bilder von Wikimedia holen
+
+# Läuft, wenn data/bilder.json oder das Skript geändert wird – oder per Knopf ("Run workflow").
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/bilder.json"
+      - "tools/bilder_holen.py"
+
+permissions:
+  contents: write
+
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 tools/bilder_holen.py
+      - name: Bilder ins Repository speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add img data/bildnachweis.js
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "Bilder und Bildnachweise von Wikimedia Commons aktualisiert"
+            git push
+          fi
