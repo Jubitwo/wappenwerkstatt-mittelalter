@@ -23,10 +23,20 @@ AGENT = "Wappenwerkstatt-Schulprojekt/1.0 (https://github.com/Jubitwo/wappenwerk
 ERLAUBT = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [0-9.]+( [a-z]+)?|cc by(-sa)?)", re.I)
 
 
-def holen(url):
-    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+def holen(url, versuche=5):
+    """Abruf mit Pause und Wiederholung (Wikimedia drosselt zu schnelle Abrufe mit Fehler 429)."""
+    import time
+    import urllib.error
+    for i in range(versuche):
+        try:
+            time.sleep(1.5)
+            req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == versuche - 1:
+                raise
+            time.sleep(10 * (i + 1))
 
 
 def ohne_html(text):
@@ -55,8 +65,22 @@ def main():
     with open(os.path.join(WURZEL, "data", "bilder.json"), encoding="utf-8") as f:
         liste = json.load(f)["bilder"]
 
+    alt = {}
+    pfad_nachweis = os.path.join(WURZEL, "data", "bildnachweis.js")
+    if os.path.exists(pfad_nachweis):
+        roh = open(pfad_nachweis, encoding="utf-8").read()
+        try:
+            alt = json.loads(roh[roh.index("{"):roh.rindex("}") + 1])
+        except ValueError:
+            alt = {}
+    neu_laden = "--alle" in sys.argv
+
     nachweise, fehler = {}, []
     for b in liste:
+        if not neu_laden and b["id"] in alt and os.path.exists(os.path.join(WURZEL, b["datei"])) and not b.get("ausschnitt_neu"):
+            nachweise[b["id"]] = alt[b["id"]]
+            print("da  ", b["id"])
+            continue
         try:
             ii = info(b["titel"], None if b.get("original") else b.get("breite", 1000))
             meta = ii.get("extmetadata", {})
