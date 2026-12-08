@@ -64,25 +64,25 @@
 
   // Gemeine Figuren – eigene, vereinfachte Zeichnungen (Mittelpunkt 0/0, ca. 44 × 44)
   const FIGUREN = {
-    stern:  { name: "Stern", plural: "Sterne", genus: "m", pfad: "M0 -20 5.9 -8.1 19 -6.2 9.5 3.1 11.8 16.2 0 10 -11.8 16.2 -9.5 3.1 -19 -6.2 -5.9 -8.1Z" },
-    loewe:  { name: "Löwe", plural: "Löwen", genus: "m", pfad:
+    stern:  { name: "Stern", plural: "Sterne", dativPlural: "Sternen", genus: "m", pfad: "M0 -20 5.9 -8.1 19 -6.2 9.5 3.1 11.8 16.2 0 10 -11.8 16.2 -9.5 3.1 -19 -6.2 -5.9 -8.1Z" },
+    loewe:  { name: "Löwe", plural: "Löwen", dativPlural: "Löwen", genus: "m", pfad:
       "M-4.6 -20.2L-8.3 -20.2L-11.0 -18.4L-12.9 -15.6L-15.6 -14.7L-16.6 -12.0L-13.8 -11.0L-15.6 -9.2L-12.9 -8.3L-10.1 -9.2L-9.2 -7.4L-12.9 -7.4L-17.5 -9.2L-20.2 -8.3L-19.3 -6.4L-21.2 -4.6L-18.4 -3.7L-13.8 -3.7L-9.2 -2.8L-13.8 -0.9L-18.4 0.0L-19.3 2.8L-16.6 2.8L-16.6 4.6L-12.9 2.8L-7.4 1.8L-5.5 5.5L-7.4 9.2L-11.0 12.9L-15.6 15.6L-18.4 19.3L-14.7 21.2L-12.0 19.3L-9.2 20.2L-7.4 16.6L-2.8 12.9L-0.9 11.0L0.0 14.7L-1.8 20.2L1.8 21.2L4.6 20.2L4.6 15.6L5.5 11.0L7.4 7.4L10.1 4.6L13.8 2.8L16.6 -0.9L16.6 -5.5L13.8 -9.2L12.9 -12.9L15.6 -15.6L18.4 -13.8L17.5 -10.1L20.2 -6.4L20.2 0.0L17.5 4.6L12.9 8.3L9.2 10.1L6.4 9.2L5.5 2.8L3.7 -2.8L2.8 -8.3L1.8 -13.8L-0.9 -18.4ZM-9.2 -17.8A1.3 1.3 0 1 0 -9.2 -15.2A1.3 1.3 0 1 0 -9.2 -17.8Z" },
-    adler:  { name: "Adler", plural: "Adler", genus: "m", skala: 1.2, pfad:
+    adler:  { name: "Adler", plural: "Adler", dativPlural: "Adlern", genus: "m", skala: 1.2, pfad:
       "M0 -21C3 -21 5 -19 5 -16L8 -15L5 -13C5 -12 4 -11 3 -10L4 -7L9 -11L13 -18L15 -13L19 -17L19 -11L22 -13L21 -6L18 -3L22 -1L15 2L6 2L4 6L8 12L11 20L5 16L3 22L0 17L-3 22L-5 16L-11 20L-8 12L-4 6L-6 2L-15 2L-22 -1L-18 -3L-21 -6L-22 -13L-19 -11L-19 -17L-15 -13L-13 -18L-9 -11L-4 -7L-3 -10C-5 -11 -6 -13 -6 -16C-6 -19 -3 -21 0 -21Z" },
-    lilie:  { name: "Lilie", plural: "Lilien", genus: "f", pfad:
+    lilie:  { name: "Lilie", plural: "Lilien", dativPlural: "Lilien", genus: "f", pfad:
       "M0 -22C7 -13 7 -4 3 4H-3C-7 -4 -7 -13 0 -22ZM-3 4C-6 -6 -18 -10 -19 -3C-20 3 -14 6 -11 2C-10 8 -6 9 -3 8ZM3 4C6 -6 18 -10 19 -3C20 3 14 6 11 2C10 8 6 9 3 8ZM-12 6H12V11H-12ZM-3 11L-6 21H6L3 11Z" },
-    rose:   { name: "Rose", plural: "Rosen", genus: "f", pfad: "M0 -19C7 -19 9 -12 6 -7C11 -11 18 -8 17 -1C16 5 9 6 6 4C10 9 7 17 0 17C-7 17 -10 9 -6 4C-9 6 -16 5 -17 -1C-18 -8 -11 -11 -6 -7C-9 -12 -7 -19 0 -19ZM0 -5A5 5 0 1 0 0 5A5 5 0 1 0 0 -5Z" },
-    baum:   { name: "Baum", plural: "Bäume", genus: "m", pfad: "M-3 21V6H3V21ZM0 -21A12 12 0 0 1 11 -12A9 9 0 0 1 13 4A10 10 0 0 1 0 9A10 10 0 0 1 -13 4A9 9 0 0 1 -11 -12A12 12 0 0 1 0 -21Z" },
-    turm:   { name: "Turm", plural: "Türme", genus: "m", pfad: "M-14 20V-8H-17V-20H-11V-15H-5V-20H5V-15H11V-20H17V-8H14V20H5V8A5 5 0 0 0 -5 8V20Z" },
-    schluessel: { name: "Schlüssel", plural: "Schlüssel", genus: "m", pfad: "M-3 -12H3V8H10V13H3V16H8V21H-3ZM0 -26A8 8 0 1 1 0 -10A8 8 0 1 1 0 -26ZM0 -22A4 4 0 1 0 0 -14A4 4 0 1 0 0 -22Z" },
-    schwert:{ name: "Schwert", plural: "Schwerter", genus: "n", pfad: "M-2.5 -16L0 -23L2.5 -16V7H-2.5ZM-11 7H11V11H-11ZM-2 11H2V18H-2ZM0 17A3.5 3.5 0 1 1 0 24A3.5 3.5 0 1 1 0 17Z" },
-    rad:    { name: "Rad", plural: "Räder", genus: "n", pfad: radPfad() },
-    krone:  { name: "Krone", plural: "Kronen", genus: "f", pfad: "M-19 12H19V6L22 -12L12 -2L6 -16L0 -4L-6 -16L-12 -2L-22 -12L-19 6ZM-19 14H19V19H-19Z" },
-    mond:   { name: "Halbmond", plural: "Halbmonde", genus: "m", pfad: "M-17 -6A18 18 0 1 0 17 -6A15 15 0 1 1 -17 -6Z" },
-    kreuz:  { name: "Tatzenkreuz", plural: "Tatzenkreuze", genus: "n", pfad: "M-4 -19H4L6 -6L19 -4V4L6 6L4 19H-4L-6 6L-19 4V-4L-6 -6Z" },
-    fisch:  { name: "Fisch", plural: "Fische", genus: "m", pfad: "M-20 0C-12 -11 7 -11 13 0C7 11 -12 11 -20 0ZM13 0L22 -9V9ZM-12 -3A2 2 0 1 0 -12 1A2 2 0 1 0 -12 -3Z" },
-    herz:   { name: "Herz", plural: "Herzen", genus: "n", pfad: "M0 17C-25 1 -13 -19 0 -7C13 -19 25 1 0 17Z" },
-    ring:   { name: "Ring", plural: "Ringe", genus: "m", pfad: "M0 -17A17 17 0 1 1 0 17A17 17 0 1 1 0 -17ZM0 -10A10 10 0 1 0 0 10A10 10 0 1 0 0 -10Z" }
+    rose:   { name: "Rose", plural: "Rosen", dativPlural: "Rosen", genus: "f", pfad: "M0 -19C7 -19 9 -12 6 -7C11 -11 18 -8 17 -1C16 5 9 6 6 4C10 9 7 17 0 17C-7 17 -10 9 -6 4C-9 6 -16 5 -17 -1C-18 -8 -11 -11 -6 -7C-9 -12 -7 -19 0 -19ZM0 -5A5 5 0 1 0 0 5A5 5 0 1 0 0 -5Z" },
+    baum:   { name: "Baum", plural: "Bäume", dativPlural: "Bäumen", genus: "m", pfad: "M-3 21V6H3V21ZM0 -21A12 12 0 0 1 11 -12A9 9 0 0 1 13 4A10 10 0 0 1 0 9A10 10 0 0 1 -13 4A9 9 0 0 1 -11 -12A12 12 0 0 1 0 -21Z" },
+    turm:   { name: "Turm", plural: "Türme", dativPlural: "Türmen", genus: "m", pfad: "M-14 20V-8H-17V-20H-11V-15H-5V-20H5V-15H11V-20H17V-8H14V20H5V8A5 5 0 0 0 -5 8V20Z" },
+    schluessel: { name: "Schlüssel", plural: "Schlüssel", dativPlural: "Schlüsseln", genus: "m", pfad: "M-3 -12H3V8H10V13H3V16H8V21H-3ZM0 -26A8 8 0 1 1 0 -10A8 8 0 1 1 0 -26ZM0 -22A4 4 0 1 0 0 -14A4 4 0 1 0 0 -22Z" },
+    schwert:{ name: "Schwert", plural: "Schwerter", dativPlural: "Schwertern", genus: "n", pfad: "M-2.5 -16L0 -23L2.5 -16V7H-2.5ZM-11 7H11V11H-11ZM-2 11H2V18H-2ZM0 17A3.5 3.5 0 1 1 0 24A3.5 3.5 0 1 1 0 17Z" },
+    rad:    { name: "Rad", plural: "Räder", dativPlural: "Rädern", genus: "n", pfad: radPfad() },
+    krone:  { name: "Krone", plural: "Kronen", dativPlural: "Kronen", genus: "f", pfad: "M-19 12H19V6L22 -12L12 -2L6 -16L0 -4L-6 -16L-12 -2L-22 -12L-19 6ZM-19 14H19V19H-19Z" },
+    mond:   { name: "Halbmond", plural: "Halbmonde", dativPlural: "Halbmonden", genus: "m", pfad: "M-17 -6A18 18 0 1 0 17 -6A15 15 0 1 1 -17 -6Z" },
+    kreuz:  { name: "Tatzenkreuz", plural: "Tatzenkreuze", dativPlural: "Tatzenkreuzen", genus: "n", pfad: "M-4 -19H4L6 -6L19 -4V4L6 6L4 19H-4L-6 6L-19 4V-4L-6 -6Z" },
+    fisch:  { name: "Fisch", plural: "Fische", dativPlural: "Fischen", genus: "m", pfad: "M-20 0C-12 -11 7 -11 13 0C7 11 -12 11 -20 0ZM13 0L22 -9V9ZM-12 -3A2 2 0 1 0 -12 1A2 2 0 1 0 -12 -3Z" },
+    herz:   { name: "Herz", plural: "Herzen", dativPlural: "Herzen", genus: "n", pfad: "M0 17C-25 1 -13 -19 0 -7C13 -19 25 1 0 17Z" },
+    ring:   { name: "Ring", plural: "Ringe", dativPlural: "Ringen", genus: "m", pfad: "M0 -17A17 17 0 1 1 0 17A17 17 0 1 1 0 -17ZM0 -10A10 10 0 1 0 0 10A10 10 0 1 0 0 -10Z" }
   };
 
   const HELMZIER = {
@@ -226,15 +226,19 @@
     const teil = TEILUNGEN[spec.teilung || "ohne"] || {};
     const hinweise = [];
     const kollision = (a, b) => art(a) && art(a) === art(b) && art(a) !== "pelz";
-    if (teil.heroldsbild && kollision(f[0], f[1])) {
+    if (spec.teilung && spec.teilung !== "ohne" && f[0] === f[1]) {
+      hinweise.push(`Beide Felder sind ${TINKTUREN[f[0]].name} – die ${teil.heroldsbild ? teil.nomen : "Teilung"} ist so nicht zu sehen.`);
+    } else if (teil.heroldsbild && kollision(f[0], f[1])) {
       hinweise.push(`${teil.nomen} (${TINKTUREN[f[1]].name}) liegt auf ${TINKTUREN[f[0]].name}: ${art(f[0]) === "metall" ? "Metall auf Metall" : "Farbe auf Farbe"}.`);
     }
     if (spec.figur && FIGUREN[spec.figur]) {
       const unter = new Set();
       const pos = positionen(spec);
       const geteilt = spec.teilung && spec.teilung !== "ohne" && !teil.heroldsbild;
-      if (geteilt && pos.length === 1) { unter.add(f[0]); unter.add(f[1]); }
-      else pos.forEach(p => unter.add(tinkturAn(spec, p.x, p.y)));
+      if (geteilt && pos.length === 1) {
+        // Eine Figur über einer Teilung ist erlaubt, solange sie sich von mindestens einem Feld abhebt
+        if (kollision(f[0], spec.figurFarbe) && kollision(f[1], spec.figurFarbe)) unter.add(f[0]);
+      } else pos.forEach(p => unter.add(tinkturAn(spec, p.x, p.y)));
       unter.forEach(u => {
         if (kollision(u, spec.figurFarbe)) {
           hinweise.push(`${FIGUREN[spec.figur].name} (${TINKTUREN[spec.figurFarbe].name}) liegt auf ${TINKTUREN[u].name}: ${art(u) === "metall" ? "Metall auf Metall" : "Farbe auf Farbe"}.`);
@@ -266,7 +270,18 @@
     return `${ZAHL[n]} ${adj}e ${fig.plural}${n === 3 ? " (2:1 gestellt)" : ""}`;
   }
 
-  function blasonierung(spec) {
+  // Figur im Dativ, z. B. „einem goldenen Stern“, „drei goldenen Löwen“
+  function figurTextDativ(spec) {
+    const fig = FIGUREN[spec.figur];
+    if (!fig) return "";
+    const adj = TINKTUREN[spec.figurFarbe || "gold"].adj;
+    const n = spec.anzahl || 1;
+    if (n === 1) return `${fig.genus === "f" ? "einer" : "einem"} ${adj}en ${fig.name}`;
+    return `${ZAHL[n]} ${adj}en ${fig.dativPlural}${n === 3 ? " (2:1 gestellt)" : ""}`;
+  }
+
+  // einfach = Einfache Sprache (ohne Fachwörter wie „belegt“ und „begleitet“)
+  function blasonierung(spec, einfach) {
     spec = spec || {};
     const f = spec.farben || ["silber", "rot"];
     const T0 = TINKTUREN[f[0]], T1 = TINKTUREN[f[1]];
@@ -277,7 +292,15 @@
       satz = fig ? `In ${T0.name} ${fig}.` : `${T0.name}, ohne Bild.`;
     } else if (teil.heroldsbild) {
       const band = T1.adj ? `${ARTIKEL[teil.genus]} ${T1.adj}${ENDUNG[teil.genus]} ${teil.nomen}` : `${ARTIKEL[teil.genus]} ${teil.nomen} aus ${T1.name}`;
-      satz = `In ${T0.name} ${band}${fig ? `, dazu ${fig}` : ""}.`;
+      let zusatz = "";
+      if (fig) {
+        if (einfach) zusatz = `, dazu ${fig}`;
+        else {
+          const aufBand = positionen(spec).every(p => tinkturAn(spec, p.x, p.y) === f[1]);
+          zusatz = aufBand ? `, belegt mit ${figurTextDativ(spec)}` : `, begleitet von ${figurTextDativ(spec)}`;
+        }
+      }
+      satz = `In ${T0.name} ${band}${zusatz}.`;
     } else {
       satz = `${teil.wort} von ${T0.name} und ${T1.name}${fig ? `, darauf ${fig}` : ""}.`;
     }

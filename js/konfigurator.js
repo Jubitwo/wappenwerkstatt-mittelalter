@@ -70,6 +70,7 @@
 
   function setze(aenderung) {
     Object.assign(zustand.spec, aenderung);
+    if (!zustand.spec.figur && zustand.spec.helmzier === "figur") zustand.spec.helmzier = "keine";
     speichern();
     zeichne();
   }
@@ -215,7 +216,7 @@
   }
 
   function heroldText() {
-    return `<strong>Der Herold sagt:</strong> ${W.blasonierung(zustand.spec)}<br><span class="hinweis">${t(TX.herold)}</span>`;
+    return `<strong>Der Herold sagt:</strong> ${W.blasonierung(zustand.spec, window.WW.istEinfach())}<br><span class="hinweis">${t(TX.herold)}</span>`;
   }
 
   // ---------- Export ----------
@@ -252,7 +253,7 @@
       el("div", { class: "druck-wappen", html: W.vollSvg(zustand.spec, { breite: 300, titel: "Mein Wappen" }) }),
       el("p", null, el("strong", null, "Name: "), "_______________________________   Klasse: ______"),
       el("p", null, el("strong", null, "Meine Beschreibung: "), zustand.blason || "—"),
-      el("p", null, el("strong", null, "Der Herold sagt: "), W.blasonierung(zustand.spec)),
+      el("p", null, el("strong", null, "Der Herold sagt: "), W.blasonierung(zustand.spec, window.WW.istEinfach())),
       el("p", null, el("strong", null, "Meine Begründung: "), zustand.begruendung || "—"),
       el("p", { class: "hinweis" }, "Erstellt mit der Wappenwerkstatt – Geschichte Klasse 8")
     );

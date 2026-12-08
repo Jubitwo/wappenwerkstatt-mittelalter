@@ -23,6 +23,9 @@ Selbstlernseite Geschichte Kl. 8 (Werkrealschule BW): Ständegesellschaft, Bauer
 - Fortschritt nur in localStorage (Schlüssel beginnen mit `ww-`), keine Namen.
 - Bilder von Wikimedia Commons ins Repo kopieren (`img/`), Urheber + Lizenz + Link in `bildnachweis.html`. Konfigurator-Figuren als eigene SVGs.
 - Prüfen auf: Handy, iPad, Mac; hell und dunkel; Bedienung per Touch und Tastatur.
+- Bei jeder neuen Version die Versionsnummer `?v=…` an CSS/JS-Einbindungen in allen HTML-Dateien erhöhen (Cache-Schutz).
+- Moderne CSS-Funktionen (z. B. `color-mix`) immer mit einfacher Ersatz-Angabe davor (ältere iPads).
+- Neue Rasterbilder werden vom Skript automatisch auf die Breite aus `data/bilder.json` verkleinert (JPEG, Qualität 80).
 
 ## Planung
 Ausführlicher Plan: Claude-Projekt „Repositorys auf Github verwalten“, Dokument `wappenwerkstatt-mittelalter-plan.md`.

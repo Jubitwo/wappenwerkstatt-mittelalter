@@ -80,6 +80,8 @@
     },
 
     speichereStatus(station, aufgabe, wert) {
+      // Vor dem Schreiben neu lesen: So überschreibt ein zweiter Tab keine Ergebnisse
+      fortschritt = lesen(SCHLUESSEL.fortschritt, {});
       fortschritt[station] = fortschritt[station] || {};
       if (wert) fortschritt[station][aufgabe] = wert;
       else delete fortschritt[station][aufgabe];
@@ -148,6 +150,14 @@
   };
 
   window.WW = WW;
+
+  // Änderungen aus anderen Tabs übernehmen
+  window.addEventListener("storage", e => {
+    if (e.key === SCHLUESSEL.fortschritt) {
+      fortschritt = lesen(SCHLUESSEL.fortschritt, {});
+      document.dispatchEvent(new CustomEvent("ww:fortschritt"));
+    }
+  });
 
   document.addEventListener("DOMContentLoaded", () => {
     const knopfEinfach = document.getElementById("schalter-einfach");

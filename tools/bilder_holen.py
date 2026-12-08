@@ -67,15 +67,17 @@ def main():
             inhalt = holen(url)
             ziel = os.path.join(WURZEL, b["datei"])
             os.makedirs(os.path.dirname(ziel), exist_ok=True)
-            if b.get("alsJpg"):
+            if ziel.lower().endswith((".jpg", ".jpeg")):
+                # Rasterbilder verkleinern und sparsam speichern (schnell im Schul-WLAN)
                 try:
                     from io import BytesIO
                     from PIL import Image
                     bild = Image.open(BytesIO(inhalt)).convert("RGB")
-                    bild.save(ziel, "JPEG", quality=85, optimize=True)
+                    max_breite = b.get("breite", 1000)
+                    if bild.width > max_breite:
+                        bild = bild.resize((max_breite, round(bild.height * max_breite / bild.width)), Image.LANCZOS)
+                    bild.save(ziel, "JPEG", quality=80, optimize=True, progressive=True)
                 except ImportError:
-                    ziel = os.path.splitext(ziel)[0] + os.path.splitext(url.split("?")[0])[1]
-                    b["datei"] = os.path.relpath(ziel, WURZEL)
                     with open(ziel, "wb") as f:
                         f.write(inhalt)
             else:

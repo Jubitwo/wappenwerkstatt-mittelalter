@@ -44,20 +44,22 @@
   };
 
   // ---------- Lehnspyramide ----------
+  let pfZaehler = 0;
   G.lehnspyramide = function () {
+    const pfId = ++pfZaehler;
     const box = (y, w, farbe, z1, z2) =>
       `<rect x="${300 - w / 2}" y="${y}" width="${w}" height="56" rx="6" fill="${farbe}" stroke="#2b2118" stroke-width="2"/>` +
       `<text x="300" y="${y + 24}" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">${z1}</text>` +
       `<text x="300" y="${y + 44}" text-anchor="middle" font-size="13" fill="#fff">${z2}</text>`;
-    let s = `<defs><marker id="pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${T}"/></marker></defs>`;
+    let s = `<defs><marker id="pf${pfId}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${T}"/></marker></defs>`;
     s += box(10, 180, "#c99a1e", "König", "oberster Lehnsherr");
     s += box(100, 300, "#a8281e", "Kronvasallen", "Herzöge, Grafen, Bischöfe, Äbte");
     s += box(190, 380, "#1f4f8f", "Untervasallen", "Ritter und Dienstleute (Ministeriale)");
     s += box(280, 470, "#2f6b3a", "Bauern", "hängen vom Grundherrn ab – keine Vasallen");
     // Pfeile
     [[66, 100], [156, 190], [246, 280]].forEach(([a, b]) => {
-      s += `<line x1="90" y1="${a + 2}" x2="90" y2="${b - 4}" stroke="${T}" stroke-width="2.5" marker-end="url(#pf)"/>`;
-      s += `<line x1="510" y1="${b - 2}" x2="510" y2="${a + 4}" stroke="${T}" stroke-width="2.5" marker-end="url(#pf)"/>`;
+      s += `<line x1="90" y1="${a + 2}" x2="90" y2="${b - 4}" stroke="${T}" stroke-width="2.5" marker-end="url(#pf${pfId})"/>`;
+      s += `<line x1="510" y1="${b - 2}" x2="510" y2="${a + 4}" stroke="${T}" stroke-width="2.5" marker-end="url(#pf${pfId})"/>`;
     });
     s += `<text x="20" y="160" font-size="13" fill="${T}" transform="rotate(-90 20 160)" text-anchor="middle">gibt Land (Lehen) und Schutz ↓</text>`;
     s += `<text x="585" y="160" font-size="13" fill="${T}" transform="rotate(90 585 160)" text-anchor="middle">↑ schuldet Treue, Rat und Kriegsdienst</text>`;
@@ -128,8 +130,10 @@
   };
 
   // ---------- Bestandteile eines Wappens ----------
+  let wtZaehler = 0;
   G.wappenteile = function () {
     const W = window.WAPPEN;
+    const wtId = "wt" + (++wtZaehler);
     let s = `<rect width="320" height="360" fill="#efe6cf" rx="8"/>`;
     // Helmdecke
     s += `<path d="M135 120C95 130 70 170 78 220C88 200 96 196 104 204C100 180 112 160 132 150Z" fill="#1f4f9a" stroke="#1d1a17" stroke-width="1.5"/>`;
@@ -140,18 +144,20 @@
     // Helm (Topfhelm)
     s += `<path d="M132 76H188V150C180 156 140 156 132 150Z" fill="#9aa3ab" stroke="#1d1a17" stroke-width="2"/><path d="M136 104H184" stroke="#1d1a17" stroke-width="4"/><path d="M160 76V150" stroke="#1d1a17" stroke-width="1.5"/>`;
     // Schild
-    s += `<g transform="translate(100 150) scale(1.2)"><clipPath id="wt"><path d="${W.SCHILD}"/></clipPath><g clip-path="url(#wt)"><rect width="100" height="130" fill="#1f4f9a"/><rect y="58" width="100" height="22" fill="#f3f1ea"/>` +
+    s += `<g transform="translate(100 150) scale(1.2)"><clipPath id="${wtId}"><path d="${W.SCHILD}"/></clipPath><g clip-path="url(#${wtId})"><rect width="100" height="130" fill="#1f4f9a"/><rect y="58" width="100" height="22" fill="#f3f1ea"/>` +
       `<path d="${W.FIGUREN.stern.pfad}" transform="translate(50 32)" fill="#e2b323" stroke="#1d1a17"/></g><path d="${W.SCHILD}" fill="none" stroke="#1d1a17" stroke-width="2.5"/></g>`;
     s += marke(1, 230, 30) + marke(2, 215, 100) + marke(3, 262, 200) + marke(4, 128, 284) + marke(5, 186, 233) + marke(6, 194, 184);
     return svgEl("0 0 320 360", s, "Wappen mit Helm und nummerierten Bestandteilen 1 bis 6", "schmal");
   };
 
   // ---------- Tinkturen ----------
+  let tkZaehler = 0;
   G.tinkturen = function () {
     const W = window.WAPPEN;
+    const tkId = ++tkZaehler;
     const d = document.createElement("div");
     d.className = "grafik tinkturen";
-    const feld = (name, inhalt) => `<figure><svg viewBox="0 0 100 120" width="64" height="77" aria-hidden="true"><clipPath id="tk-${name}"><path d="${W.SCHILD}"/></clipPath><g clip-path="url(#tk-${name})">${inhalt}</g><path d="${W.SCHILD}" fill="none" stroke="#1d1a17" stroke-width="3"/></svg><figcaption>${name}</figcaption></figure>`;
+    const feld = (name, inhalt) => `<figure><svg viewBox="0 0 100 120" width="64" height="77" aria-hidden="true"><clipPath id="tk-${name}-${tkId}"><path d="${W.SCHILD}"/></clipPath><g clip-path="url(#tk-${name}-${tkId})">${inhalt}</g><path d="${W.SCHILD}" fill="none" stroke="#1d1a17" stroke-width="3"/></svg><figcaption>${name}</figcaption></figure>`;
     const voll = t => `<rect width="100" height="130" fill="${W.TINKTUREN[t].hex}"/>`;
     let hermelin = `<rect width="100" height="130" fill="#f3f1ea"/>`;
     [[25, 25], [75, 25], [50, 55], [25, 85], [75, 85]].forEach(([x, y]) => {
