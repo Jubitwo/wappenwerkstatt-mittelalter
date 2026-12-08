@@ -62,5 +62,176 @@ window.BILDNACHWEIS = {
     "lizenz": "Public domain",
     "lizenzUrl": "",
     "quelle": "https://commons.wikimedia.org/wiki/File:William_the_Conqueror_(TFA).jpg"
+  },
+  "fig-loewe": {
+    "datei": "img/figuren/loewe.svg",
+    "titel": "Meuble héraldique Lion.svg",
+    "urheber": "unbekannt",
+    "datum": "7. November 2008",
+    "lizenz": "Public domain",
+    "lizenzUrl": "",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Lion.svg"
+  },
+  "fig-adler": {
+    "datei": "img/figuren/adler.svg",
+    "titel": "Meuble héraldique Aigle Medieval 1.svg",
+    "urheber": "unbekannt",
+    "datum": "11. Februar 2014",
+    "lizenz": "CC BY-SA 3.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Aigle_Medieval_1.svg"
+  },
+  "fig-lilie": {
+    "datei": "img/figuren/lilie.svg",
+    "titel": "Meuble héraldique Fleur de lis ancien.svg",
+    "urheber": "Blanchoyeur",
+    "datum": "3. September 2015 (Hochladedatum)",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Fleur_de_lis_ancien.svg"
+  },
+  "fig-pferd": {
+    "datei": "img/figuren/pferd.svg",
+    "titel": "Meuble héraldique Cheval passant.svg",
+    "urheber": "unbekannt",
+    "datum": "21. Mai 2011",
+    "lizenz": "CC BY-SA 2.5",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Cheval_passant.svg"
+  },
+  "fig-hirschstange": {
+    "datei": "img/figuren/hirschstange.svg",
+    "titel": "Meuble héraldique Demi-ramure de cerf.svg",
+    "urheber": "unbekannt",
+    "datum": "30. Dezember 2023",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Demi-ramure_de_cerf.svg"
+  },
+  "fig-turm": {
+    "datei": "img/figuren/turm.svg",
+    "titel": "Meuble héraldique Tour crénelée 1.svg",
+    "urheber": "unbekannt",
+    "datum": "28. November 2011",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Tour_cr%C3%A9nel%C3%A9e_1.svg"
+  },
+  "fig-schluessel": {
+    "datei": "img/figuren/schluessel.svg",
+    "titel": "Meuble héraldique - Clé.svg",
+    "urheber": "unbekannt",
+    "datum": "",
+    "lizenz": "CC BY-SA 3.0",
+    "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_-_Cl%C3%A9.svg"
+  },
+  "fig-schwert": {
+    "datei": "img/figuren/schwert.svg",
+    "titel": "Meuble héraldique Epée droite.svg",
+    "urheber": "unbekannt",
+    "datum": "5. November 2011",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Ep%C3%A9e_droite.svg"
+  },
+  "fig-rad": {
+    "datei": "img/figuren/rad.svg",
+    "titel": "Meuble héraldique Roue à 8 rais.svg",
+    "urheber": "unbekannt",
+    "datum": "2. Februar 2020",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Roue_%C3%A0_8_rais.svg"
+  },
+  "fig-krone": {
+    "datei": "img/figuren/krone.svg",
+    "titel": "Meuble héraldique Couronne.svg",
+    "urheber": "unbekannt",
+    "datum": "",
+    "lizenz": "CC BY-SA 3.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Couronne.svg"
+  },
+  "fig-baum": {
+    "datei": "img/figuren/baum.svg",
+    "titel": "Meuble héraldique Arbre.svg",
+    "urheber": "unbekannt",
+    "datum": "31. Januar 2020",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Arbre.svg"
+  },
+  "fig-fisch": {
+    "datei": "img/figuren/fisch.svg",
+    "titel": "Meuble héraldique - Poisson.svg",
+    "urheber": "unbekannt",
+    "datum": "",
+    "lizenz": "CC BY-SA 3.0",
+    "lizenzUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_-_Poisson.svg"
+  },
+  "fig-kreuz": {
+    "datei": "img/figuren/kreuz.svg",
+    "titel": "Meuble héraldique Croix pattée.svg",
+    "urheber": "unbekannt",
+    "datum": "3. Dezember 2011",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Croix_patt%C3%A9e.svg"
+  },
+  "fig-rose": {
+    "datei": "img/figuren/rose.svg",
+    "titel": "Rose héraldique rouge.svg",
+    "urheber": "Hogweard",
+    "datum": "2025-12-20",
+    "lizenz": "Public domain",
+    "lizenzUrl": "",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Rose_h%C3%A9raldique_rouge.svg"
+  },
+  "fig-baer": {
+    "datei": "img/figuren/baer.svg",
+    "titel": "Meuble héraldique ours dansant.svg",
+    "urheber": "BotaFlo",
+    "datum": "2022-01-20",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_ours_dansant.svg"
+  },
+  "herold-nassau": {
+    "datei": "img/wiki/herold-nassau-vianden.jpg",
+    "titel": "Portret van de heraut Nassau-Vianden - Portrait of the herald of Nassau-Vianden - Wapenboek Nassau-Vianden - KB 1900 A 016, folium 01v.jpg",
+    "urheber": "Herald of Nassau-Vianden",
+    "datum": "etwa 1485 bis 1495",
+    "lizenz": "Public domain",
+    "lizenzUrl": "",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Portret_van_de_heraut_Nassau-Vianden_-_Portrait_of_the_herald_of_Nassau-Vianden_-_Wapenboek_Nassau-Vianden_-_KB_1900_A_016,_folium_01v.jpg"
+  },
+  "stroehl-t19": {
+    "datei": "img/wiki/stroehl-tafel-19.jpg",
+    "titel": "Ströhl Heraldischer Atlas t19 3.jpg",
+    "urheber": "Hugo Gerard Ströhl",
+    "datum": "1899",
+    "lizenz": "Public domain",
+    "lizenzUrl": "",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Str%C3%B6hl_Heraldischer_Atlas_t19_3.jpg"
+  },
+  "stroehl-t21": {
+    "datei": "img/wiki/stroehl-tafel-21.jpg",
+    "titel": "Ströhl Heraldischer Atlas t21 2.jpg",
+    "urheber": "Hugo Gerard Ströhl",
+    "datum": "1899",
+    "lizenz": "Public domain",
+    "lizenzUrl": "",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Str%C3%B6hl_Heraldischer_Atlas_t21_2.jpg"
+  },
+  "klosterplan": {
+    "datei": "img/wiki/klosterplan-st-gallen.jpg",
+    "titel": "Klosterplan St. Gallen Cod. Sang. 1092 recto.jpg",
+    "urheber": "Autor/-in unbekannt",
+    "datum": "0819",
+    "lizenz": "Public domain",
+    "lizenzUrl": "",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Klosterplan_St._Gallen_Cod._Sang._1092_recto.jpg"
   }
 };
