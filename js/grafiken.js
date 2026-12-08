@@ -190,13 +190,15 @@
   };
 
   // Zierleiste: gekreuzte Schwerter mit Rose (historische Vorlagen, sonst einfache Linie)
+  let zierZaehler = 0;
   function zier() {
     const H = window.FIGUREN_HIST;
     const d = document.createElement("div");
     d.className = "zier-hist";
     d.setAttribute("aria-hidden", "true");
     if (!H || !H.schwert || !H.rose) { d.className = "zier"; return d; }
-    const f = (k, farbe, t) => `<g transform="${t}">${H[k].replace(/FARBE/g, farbe).replace(/LINIE/g, "#1d1a17").replace(/AKZENT/g, "#c0281e")}</g>`;
+    let n = 0;
+    const f = (k, farbe, t) => `<g transform="${t}">${H[k].replace(/(id="|url\(#|href="#)f/g, "$1z" + (++zierZaehler) + "-" + (++n) + "f").replace(/FARBE/g, farbe).replace(/LINIE/g, "#1d1a17").replace(/AKZENT/g, "#c0281e")}</g>`;
     d.innerHTML = `<svg viewBox="0 0 320 90" width="320" height="90">` +
       `<path d="M0 45H115M205 45H320" stroke="#8a6a3d" stroke-width="2.5"/><path d="M0 50H115M205 50H320" stroke="#8a6a3d" stroke-width="1" opacity=".6"/>` +
       f("schwert", "#e2b323", "translate(160 45) rotate(42) scale(1.9)") +

@@ -77,6 +77,9 @@ def schreiben(d):
     for k, v in d.items():
         x, y, w, h = v["bbox"]; s = 44 / max(w, h); cx = x + w / 2; cy = y + h / 2
         inhalt = (f"<defs>{v['defs']}</defs>" if v["defs"].strip() else "") + v["inhalt"]
+        # nicht benötigte IDs entfernen (nur referenzierte behalten)
+        benutzt = set(re.findall(r'(?:url\(#|href="#)([^)"]+)', inhalt))
+        inhalt = re.sub(r'\sid="([^"]+)"', lambda m: m.group(0) if m.group(1) in benutzt else "", inhalt)
         for i in set(re.findall(r'id="([^"]+)"', inhalt)):
             inhalt = inhalt.replace(f'id="{i}"', f'id="f{k}-{i}"').replace(f"url(#{i})", f"url(#f{k}-{i})").replace(f'href="#{i}"', f'href="#f{k}-{i}"')
         if k in INVERT:

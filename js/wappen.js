@@ -153,8 +153,9 @@
       const linie = farbe === "schwarz" ? "#9a958c" : "#1d1a17";
       const akzent = farbe === "rot" ? TINKTUREN.gold.hex : TINKTUREN.rot.hex;
       const skH = (sk / (fig.skala || 1)) * 1.08;
+      const u = "u" + (++zaehler);  // eindeutige IDs je Figur
       return `<g transform="translate(${x} ${y}) scale(${skH.toFixed(3)})">` +
-        hist.replace(/FARBE/g, hex).replace(/LINIE/g, linie).replace(/AKZENT/g, akzent) + "</g>";
+        hist.replace(/(id="|url\(#|href="#)f/g, "$1" + u + "f").replace(/FARBE/g, hex).replace(/LINIE/g, linie).replace(/AKZENT/g, akzent) + "</g>";
     }
     const t = `translate(${x} ${y}) scale(${sk})`;
     if (fig.linie) {
