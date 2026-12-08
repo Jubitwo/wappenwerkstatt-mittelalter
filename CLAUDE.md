@@ -33,5 +33,9 @@ Selbstlernseite Geschichte Kl. 8 (Werkrealschule BW): Ständegesellschaft, Bauer
 - Schriften liegen in `fonts/` (SIL OFL). Pirata One und Almendra haben einen geschützten Namen: Dateien NICHT verändern/verkleinern.
 - Keine Fraktur für Lesetexte oder Initialen (Verwechslung I/J).
 
+## Arbeitsblatt (seit v0.8)
+- `arbeitsblatt.html` + `data/arbeitsblatt.js` (m/g), Druck-CSS `css/arbeitsblatt.css`, PDFs in `pdf/` via `tools/pdf_erzeugen.py` – nach jeder Änderung neu erzeugen.
+- Lösungen NUR verschlüsselt im Repo (`data/loesungen.js`, erzeugt mit `tools/loesungen_verschluesseln.mjs`). Klartext `loesungen-klartext.json` niemals committen.
+
 ## Planung
 Ausführlicher Plan: Claude-Projekt „Repositorys auf Github verwalten“, Dokument `wappenwerkstatt-mittelalter-plan.md`.

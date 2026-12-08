@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe3c8">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Lösungen zum Arbeitsblatt der Wappenwerkstatt – freischalten durch eine Frage aus den Infotexten.">
+  <title>Lösungen zum Arbeitsblatt – Wappenwerkstatt</title>
+  <link rel="icon" href="img/schild.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=0.8.0">
+  <link rel="stylesheet" href="css/arbeitsblatt.css?v=0.8.0">
+  <script src="js/app.js?v=0.8.0"></script>
+  <script src="data/loesungen.js?v=0.8.0"></script>
+  <script src="js/loesungen.js?v=0.8.0"></script>
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="marke" href="index.html"><img src="img/schild.svg" alt="" width="30" height="36"> Wappenwerkstatt</a>
+      <div class="kopf-schalter">
+        <button class="knopf" id="schalter-einfach" type="button" aria-pressed="false">Einfache Sprache</button>
+        <button class="knopf" id="schalter-theme" type="button">☾ Dunkel</button>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="wrap blatt">Diese Seite braucht JavaScript.</p></noscript>
+
+  <main class="wrap">
+    <h1 class="nicht-drucken">Lösungen zum Arbeitsblatt</h1>
+
+    <div id="lf-tor" class="nicht-drucken">
+      <div class="herold-szene">
+        <img class="herold" src="img/wiki/herold-portraet.jpg" alt="Herold im Wappenrock der Grafen von Nassau-Vianden, Buchmalerei um 1490" width="96" height="153">
+        <div class="sprechblase">
+          <strong>Der Herold spricht:</strong>
+          <p>Halt! Die Lösungen gebe ich nur heraus, wenn du zuerst dein Arbeitsblatt bearbeitet hast – und mir eine Frage aus den Infotexten beantwortest.</p>
+        </div>
+      </div>
+      <form class="blatt lf-form" id="lf-form" autocomplete="off">
+        <p class="lf-frage" id="lf-frage">…</p>
+        <p class="lf-hinweis" id="lf-hinweis"></p>
+        <label for="lf-antwort">Deine Antwort</label>
+        <div class="lf-zeile">
+          <input id="lf-antwort" type="text" autocapitalize="off" spellcheck="false" enterkeyhint="done" required>
+          <button class="knopf haupt" id="lf-pruefen" type="submit">🔑 Lösungen öffnen</button>
+        </div>
+        <p class="rueckmeldung" id="lf-meldung" role="status" aria-live="polite"></p>
+        <button class="knopf" id="lf-andere" type="button">↻ Andere Frage</button>
+      </form>
+    </div>
+
+    <div id="lf-bereich" hidden>
+      <p class="aktionen ab-aktionen nicht-drucken">
+        <button class="knopf haupt" id="lf-drucken" type="button">🖨 Lösungen drucken</button>
+        <a class="knopf" href="arbeitsblatt.html">← Zum Arbeitsblatt</a>
+      </p>
+      <article class="ab-blatt">
+        <header class="ab-kopf">
+          <p class="ab-reihe">Geschichte Klasse 8 · Wappenwerkstatt · <span id="lf-niveau">M-Niveau</span></p>
+          <h1 class="ab-titel">Lösungen: Leben im Mittelalter – Wiederholung</h1>
+          <p class="ab-hinweis">Vergleiche mit deinen Antworten. Bei Aufgaben zum Schreiben zählt der Inhalt – deine Sätze dürfen anders klingen.</p>
+        </header>
+        <div id="lf-loesungen"></div>
+      </article>
+    </div>
+
+    <footer class="fuss nicht-drucken"><nav><a href="index.html">← Zur Übersicht</a> · <a href="arbeitsblatt.html">Arbeitsblatt</a> · <a href="hilfe.html">Hilfe</a></nav></footer>
+  </main>
+</body>
+</html>

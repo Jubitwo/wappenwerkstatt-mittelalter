@@ -1,0 +1,116 @@
+/* =========================================================
+   Arbeitsblatt – Bildschirm (Papierblatt) und Druck (A4)
+   Das Blatt ist immer hell (wie Papier), auch in der dunklen Ansicht.
+   ========================================================= */
+.ab-blatt {
+  --ab-text: #1d1a17; --ab-linie: #6b5a45; --ab-akzent: #9b2219;
+  background: #fffdf7; color: var(--ab-text);
+  border: 3px solid var(--linie, #1d1a17); border-radius: 4px 12px 5px 10px;
+  box-shadow: 6px 6px 0 var(--tusche, #1d1a17);
+  padding: 1.6rem 1.8rem 1.2rem; margin: 1.5rem 0 2rem;
+  font-size: 1.05rem; line-height: 1.5;
+}
+.ab-blatt a { color: var(--ab-akzent); }
+.ab-kopf { border-bottom: 3px double var(--ab-text); padding-bottom: .6rem; margin-bottom: .8rem; }
+.ab-reihe { margin: 0; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: #5a4a38; }
+.ab-blatt .ab-titel { font-size: clamp(1.6rem, 4.5vw, 2.3rem); margin: .1rem 0 .6rem; color: var(--ab-text); text-shadow: none; }
+.ab-felder { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font-size: .95rem; }
+.ab-felder .lk { min-width: 12rem; }
+.ab-felder .lk.kurz { min-width: 6rem; }
+.ab-hinweis { margin: .6rem 0 0; font-style: italic; font-size: .95rem; }
+
+.ab-aufgabe { margin: 1.1rem 0 .4rem; }
+.ab-blatt .ab-h {
+  /* schlichte Überschrift statt Banner – gut lesbar im Druck */
+  background: none; clip-path: none; filter: none; color: var(--ab-text);
+  padding: 0 0 .15rem; margin: 0 0 .4rem; font-size: 1.25rem;
+  display: flex; align-items: center; gap: .5rem; border-bottom: 1.5px solid var(--ab-linie);
+}
+.ab-nr {
+  display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; flex: none;
+  border: 2px solid var(--ab-text); border-radius: 50%; font-size: 1rem; background: #f3e6c8;
+}
+.ab-station { margin-left: auto; font-family: var(--text, serif); font-size: .8rem; font-weight: normal; }
+.ab-aufgabe p { margin: .35rem 0; }
+
+/* Schreiblinien */
+.ab-blatt .lk { display: inline-block; min-width: 8.5rem; border-bottom: 1.5px solid var(--ab-text); height: 1.1em; vertical-align: -.15em; margin: 0 .15rem; }
+.ab-blatt .lk.kurz { min-width: 3.8rem; }
+.lueckentext { line-height: 2.3; }
+.zeilen {
+  --n: 2; height: calc(var(--n) * 2.1rem); margin: .2rem 0 .5rem;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2.1rem - 1.5px), var(--ab-linie) calc(2.1rem - 1.5px) 2.1rem);
+}
+
+/* Kästen */
+.wortkasten {
+  border: 2px dashed var(--ab-linie); border-radius: 6px; padding: .35rem .7rem; margin: .4rem 0;
+  font-weight: bold; text-align: center; background: #fbf4e2;
+}
+.kasten { display: inline-block; width: .95em; height: .95em; border: 1.8px solid var(--ab-text); border-radius: 2px; vertical-align: -.12em; margin: 0 .3rem 0 .9rem; background: #fff; }
+.ankreuz .kasten:first-child { margin-left: 0; }
+.ankreuz.klein { display: block; font-size: .82rem; margin-top: .25rem; text-align: left; padding-left: 1.2rem; }
+.ankreuz.klein > span { display: block; margin: .15rem 0; }
+.ankreuz.klein .kasten { margin: 0 .35rem 0 0; }
+
+/* Tabellen */
+.ab-tab { width: 100%; border-collapse: collapse; margin: .4rem 0 .6rem; }
+.ab-tab th, .ab-tab td { border: 1.5px solid var(--ab-text); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+.ab-tab th { background: #f3e6c8; font-size: .95rem; }
+.ab-tab td:empty { height: 2.2rem; }
+.ab-tab td.hoch { height: 5.5rem; width: 50%; }
+.ab-tab.rf td:nth-child(n+2), .ab-tab.rf th:nth-child(n+2) { width: 4.8rem; text-align: center; }
+.ab-tab.rf .kasten { margin: 0; }
+.ab-tab th.nr { width: 3rem; }
+.ab-tab.gleich { table-layout: fixed; }
+
+/* Zuordnen */
+.zwei-spalten { display: grid; grid-template-columns: minmax(11rem, 1fr) 2fr; gap: .4rem 1.5rem; align-items: start; }
+@media (max-width: 560px) { .zwei-spalten { grid-template-columns: 1fr; } }
+.ab-liste { margin: .2rem 0; padding-left: 1.4rem; }
+.ab-liste li { margin: .3rem 0; }
+.ab-liste.buchstaben { list-style: none; padding-left: 0; }
+.ab-liste.buchstaben b { display: inline-block; width: 1.4rem; }
+
+/* Wappen */
+.wappen-reihe { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin: .4rem 0 .6rem; }
+.ab-wappen { margin: 0; flex: 1 1 9rem; max-width: 15rem; text-align: center; }
+.ab-wappen svg { display: block; margin: 0 auto .2rem; }
+.ab-blatt .ab-wappen figcaption { font-size: .85rem; color: var(--ab-text); background: none; border: 0; box-shadow: none; padding: 0; transform: none; font-style: normal; }
+.ab-wappen .zeilen { text-align: left; }
+.entwurf { display: flex; gap: 1.2rem; align-items: flex-start; flex-wrap: wrap; }
+.entwurf .zeilen { flex: 1 1 14rem; }
+
+.ab-fuss { margin: 1.2rem 0 0; font-size: .75rem; color: #5a4a38; border-top: 1px solid var(--ab-linie); padding-top: .3rem; }
+.ab-aktionen { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 520px) { .ab-blatt { padding: 1rem .9rem; } }
+
+/* ---------- Druck (A4) ---------- */
+@page { size: A4; margin: 13mm 14mm 14mm; }
+@media print {
+  html, body { background: #fff !important; }
+  body::before, .kopf, .nicht-drucken, .fuss, .ab-station { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .ab-blatt { border: 0; box-shadow: none; padding: 0; margin: 0; font-size: 10.8pt; line-height: 1.42; background: #fff; }
+  .ab-blatt .ab-titel { font-size: 20pt; }
+  .lueckentext { line-height: 2.1; }
+  .ab-blatt .ab-h { font-size: 13pt; break-after: avoid; page-break-after: avoid; }
+  .ab-tab, .wappen-reihe, .zwei-spalten, .entwurf, .wortkasten, .ab-wappen, p:not(.lueckentext), .zeilen { break-inside: avoid; page-break-inside: avoid; }
+  .ab-aufgabe > p:has(+ .wortkasten, + .ab-tab, + .wappen-reihe, + .zeilen, + .zwei-spalten, + .entwurf) { break-after: avoid; page-break-after: avoid; }
+  .ab-nr, .ab-tab th, .wortkasten { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ab-wappen svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- Lösungen freischalten ---------- */
+.lf-form { max-width: 42rem; }
+.lf-frage { font-size: 1.2rem; font-weight: bold; margin-top: 0; }
+.lf-hinweis { font-size: .95rem; margin: .2rem 0 .8rem; }
+.lf-form label { display: block; font-weight: bold; margin-bottom: .3rem; }
+.lf-zeile { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lf-zeile input {
+  flex: 1 1 14rem; min-height: 46px; font: inherit; font-size: 1.1rem; padding: .4rem .7rem;
+  border: 2.5px solid var(--linie, #1d1a17); border-radius: 6px; background: var(--karte, #fff); color: inherit;
+}
+.lf-zeile input:focus-visible { outline: 3px solid var(--gold, #c99a1e); outline-offset: 2px; }
+.ab-blatt .tipp { font-size: .9rem; font-style: italic; color: #5a4a38; }
+.ab-blatt ul, .ab-blatt ol { margin: .3rem 0; }

@@ -7,8 +7,8 @@
   <meta name="description" content="Wappenwerkstatt: Selbstlernseite Geschichte Klasse 8 zu Ständegesellschaft, Rittern, Burgen, Bauern, Kirche und Heraldik – mit Wappenkonfigurator.">
   <title>Hilfe &amp; FAQ – Wappenwerkstatt</title>
   <link rel="icon" href="img/schild.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=0.7.4">
-  <script src="js/app.js?v=0.7.4"></script>
+  <link rel="stylesheet" href="css/style.css?v=0.8.0">
+  <script src="js/app.js?v=0.8.0"></script>
 </head>
 <body>
   <header class="kopf">
@@ -43,6 +43,10 @@
       <p>Tippe auf <strong>💡 Tipp</strong>. Nach zwei Fehlversuchen erscheint „Lösung anzeigen“. Lies die Erklärung gut durch – mit „↺ Nochmal üben“ kannst du die Aufgabe danach selbst lösen.</p>
     </div>
     <div class="blatt">
+      <h3>Wo finde ich das Arbeitsblatt und die Lösungen?</h3>
+      <p>Auf der Startseite unter „Arbeitsblatt zur Wiederholung“. Du kannst es drucken oder als PDF herunterladen. Für die Lösungen stellt dir der Herold eine Frage aus den Infotexten. Weißt du die Antwort nicht, lies in der genannten Station nach oder lass dir mit „Andere Frage“ eine neue Frage geben.</p>
+    </div>
+    <div class="blatt">
       <h3>Wird mein Fortschritt gespeichert?</h3>
       <p>Ja, aber nur auf diesem Gerät in diesem Browser. Auf einem anderen Gerät fängst du neu an. Es werden keine Namen gespeichert oder verschickt.</p>
     </div>
@@ -66,10 +70,21 @@
       <p>Die Einheit umfasst 8 Stationen à etwa 45 Minuten (Bildungsplan BW 2016, Sek I, Geschichte 3.2.1 „Europa im Mittelalter“). Jede Station folgt demselben Ablauf: Leitfrage → Infotexte → Aufgaben (digital und analog) → Sicherung.</p>
       <p>Differenzierung: Grundtext auf M-Niveau, Schalter „Einfache Sprache“ für G-Niveau (gleiche Aufgaben, einfachere Formulierung, Wortauswahl statt freier Eingabe).</p>
       <p>Die Seite braucht keine Anmeldung, lädt keine externen Inhalte und speichert nur lokal im Browser.</p>
+      <p><strong>Arbeitsblatt:</strong> <code>arbeitsblatt.html</code> (Inhalt in <code>data/arbeitsblatt.js</code>), fertige PDFs in <code>pdf/</code>. Die Lösungen auf <code>loesungen.html</code> sind verschlüsselt (AES-GCM). Schlüssel ist die richtige Antwort auf eine von fünf Fragen aus den Infotexten; auch im Quelltext auf GitHub sind die Lösungen nicht lesbar. Wer die Infotexte kennt, kann die Antworten natürlich herausfinden – das ist so gewollt. Freigeschaltet wird nur bis zum Neuladen der Seite, gespeichert wird nichts.</p>
+      <p>Lösungen oder Fragen ändern: Die Klartext-Datei <code>loesungen-klartext.json</code> liegt bei der Lehrkraft (nicht im Repository). Nach einer Änderung: <code>node tools/loesungen_verschluesseln.mjs pfad/zu/loesungen-klartext.json</code>. PDFs neu erzeugen: <code>python3 tools/pdf_erzeugen.py</code> (braucht Playwright und Chrome, lokaler Server auf Port 8765).</p>
       <p>Neue Bilder: Eintrag in <code>data/bilder.json</code> ergänzen. Ein automatischer Ablauf auf GitHub („Bilder von Wikimedia holen“) lädt sie dann ins Repository und erstellt den Bildnachweis. Übernommen werden nur gemeinfreie oder CC-lizenzierte Bilder.</p>
     </div>
 
     <h2 id="neu">Neu in dieser Version</h2>
+    <div class="blatt">
+      <h3>Version 0.8 – Arbeitsblatt mit Lösungen (Dezember 2026)</h3>
+      <ul>
+        <li>Neues Arbeitsblatt zur Wiederholung aller acht Stationen – auf M-Niveau und in Einfacher Sprache</li>
+        <li>Drucken direkt aus dem Browser oder als fertige PDF herunterladen</li>
+        <li>Lösungsseite: Der Herold gibt die Lösungen erst heraus, wenn man eine Frage aus den Infotexten richtig beantwortet</li>
+        <li>Ruhigeres Scrollen: kein dunkler Schleier mehr auf iPad und iPhone</li>
+      </ul>
+    </div>
     <div class="blatt">
       <h3>Version 0.7 – Neue Optik: Mittelalter im Comic-Stil (Dezember 2026)</h3>
       <ul>

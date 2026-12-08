@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe3c8">
+  <meta name="description" content="Arbeitsblatt zur Wappenwerkstatt: Wiederholung zu Ständen, Bauern, Kirche, Rittern, Burg und Heraldik – Klasse 8.">
+  <title>Arbeitsblatt – Wappenwerkstatt</title>
+  <link rel="icon" href="img/schild.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=0.8.0">
+  <link rel="stylesheet" href="css/arbeitsblatt.css?v=0.8.0">
+  <script src="js/app.js?v=0.8.0"></script>
+  <script src="data/figuren.js?v=0.8.0"></script>
+  <script src="js/wappen.js?v=0.8.0"></script>
+  <script src="data/arbeitsblatt.js?v=0.8.0"></script>
+  <script src="js/arbeitsblatt.js?v=0.8.0"></script>
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="marke" href="index.html"><img src="img/schild.svg" alt="" width="30" height="36"> Wappenwerkstatt</a>
+      <div class="kopf-schalter">
+        <button class="knopf" id="schalter-einfach" type="button" aria-pressed="false">Einfache Sprache</button>
+        <button class="knopf" id="schalter-theme" type="button">☾ Dunkel</button>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="wrap blatt">Diese Seite braucht JavaScript. Die Arbeitsblätter gibt es auch als PDF im Ordner „pdf“.</p></noscript>
+
+  <main class="wrap">
+    <div class="nicht-drucken">
+      <h1>Arbeitsblatt</h1>
+      <div class="herold-szene">
+        <img class="herold" src="img/wiki/herold-portraet.jpg" alt="Herold im Wappenrock der Grafen von Nassau-Vianden, Buchmalerei um 1490" width="96" height="153">
+        <div class="sprechblase">
+          <strong>Der Herold spricht:</strong>
+          <p>Hier ist dein Arbeitsblatt zur ganzen Wappenwerkstatt. Drucke es aus oder lade die PDF herunter. Mit dem Schalter „Einfache Sprache“ oben bekommst du die leichtere Fassung. Wenn du fertig bist, kannst du deine Antworten mit den Lösungen vergleichen – aber nur, wenn du mir vorher eine Frage beantwortest!</p>
+        </div>
+      </div>
+      <p class="aktionen ab-aktionen">
+        <button class="knopf haupt" id="ab-drucken" type="button">🖨 Drucken</button>
+        <a class="knopf" id="ab-pdf" href="pdf/arbeitsblatt-m.pdf" download>⬇ PDF (M-Niveau)</a>
+        <a class="knopf" href="loesungen.html">🔑 Zu den Lösungen</a>
+      </p>
+    </div>
+
+    <article class="ab-blatt">
+      <header class="ab-kopf">
+        <div>
+          <p class="ab-reihe">Geschichte Klasse 8 · Wappenwerkstatt · <span id="ab-niveau">M-Niveau</span></p>
+          <h1 class="ab-titel" id="ab-titel">Leben im Mittelalter – Wiederholung</h1>
+        </div>
+        <div class="ab-felder"><span>Name: <span class="lk"></span></span><span>Klasse: <span class="lk kurz"></span></span><span>Datum: <span class="lk kurz"></span></span></div>
+        <p class="ab-hinweis" id="ab-hinweis"></p>
+      </header>
+      <div id="ab-aufgaben"></div>
+      <p class="ab-fuss">Wappenwerkstatt · Lösungen: loesungen.html (nach Beantworten einer Frage) · Wappenfiguren: Wikimedia Commons, siehe bildnachweis.html</p>
+    </article>
+
+    <footer class="fuss nicht-drucken"><nav><a href="index.html">← Zur Übersicht</a> · <a href="loesungen.html">Lösungen</a> · <a href="hilfe.html">Hilfe</a></nav></footer>
+  </main>
+</body>
+</html>
