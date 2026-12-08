@@ -12,7 +12,7 @@
 
   const TYPNAMEN = {
     mc: "Auswahl", luecke: "Lückentext", zuordnen: "Zuordnen",
-    reihenfolge: "Reihenfolge", offen: "Schreiben", analog: "Heft / Papier"
+    reihenfolge: "Reihenfolge", beschriften: "Beschriften", offen: "Schreiben", analog: "Heft / Papier"
   };
 
   // ---------- Vergleich mit Toleranz ----------
@@ -54,6 +54,7 @@
       status));
     box.append(el("h3", null, t(a.frage)));
     if (a.bild && window.bildBlock) box.append(window.bildBlock(a.bild));
+    if (a.grafik && window.Grafiken) { const g = window.Grafiken.erzeuge(a.grafik); if (g) box.append(g); }
     if (a.info) box.append(el("p", { class: "hinweis" }, t(a.info)));
     return { box, status };
   }
@@ -312,6 +313,35 @@
     return box;
   }
 
+  // ---------- Beschriften (Nummern in einer Grafik benennen) ----------
+  function beschriften(stationId, a, nr) {
+    const { box, status } = rahmen(stationId, a, nr);
+    const begriffe = window.WW.mischen(a.marken.map(m => m.loesung).concat(a.ablenker || []));
+    const felder = a.marken.map(m => {
+      const s = el("select", { class: "luecke", "aria-label": "Nummer " + m.nr },
+        el("option", { value: "" }, "– wählen –"), begriffe.map(b => el("option", { value: b }, b)));
+      s.addEventListener("change", () => s.classList.remove("ok", "falsch"));
+      return s;
+    });
+    box.append(el("ol", { class: "beschriften-liste" },
+      a.marken.map((m, i) => el("li", null, el("span", { class: "nrkreis", "aria-hidden": "true" }, m.nr), felder[i]))));
+    bewertung(stationId, a, box, status, {
+      pruefen() {
+        if (felder.some(f => !f.value)) return { unvollstaendig: "Wähle zuerst für jede Nummer einen Begriff." };
+        let alle = true;
+        felder.forEach((f, i) => {
+          const ok = f.value === a.marken[i].loesung;
+          f.classList.toggle("ok", ok); f.classList.toggle("falsch", !ok);
+          if (!ok) alle = false;
+        });
+        return { ok: alle, text: "Die rot markierten Nummern stimmen noch nicht." };
+      },
+      loesungZeigen() { felder.forEach((f, i) => { f.value = a.marken[i].loesung; f.classList.add("ok"); f.classList.remove("falsch"); }); },
+      sperren(j) { felder.forEach(f => (f.disabled = j)); }
+    });
+    return box;
+  }
+
   // ---------- Offene Schreibaufgabe (Selbstvergleich) ----------
   function offen(stationId, a, nr) {
     const { box, status } = rahmen(stationId, a, nr);
@@ -360,7 +390,7 @@
     return box;
   }
 
-  const TYPEN = { mc, luecke, zuordnen, reihenfolge, offen, analog };
+  const TYPEN = { mc, luecke, zuordnen, reihenfolge, beschriften, offen, analog };
 
   window.Aufgaben = {
     erzeuge(stationId, a, nr) {

@@ -207,6 +207,40 @@ figure.bild img {
 figure.bild.klein img { max-height: 320px; }
 figure.bild figcaption { text-align: left; }
 .nachweis { display: block; font-size: .8rem; opacity: .85; margin-top: .15rem; }
+/* Eigene Grafiken */
+.grafik { margin: .8rem 0; }
+.grafik svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+.grafik text { font-family: var(--schrift); }
+.wappen-einzeln svg { width: 150px; }
+.grafik.schmal svg { max-width: 300px; }
+.wappenreihe { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .6rem; text-align: center; }
+.wappenreihe figure, .tinkturen figure { margin: 0; }
+.wappenreihe svg { width: 70px; margin: 0 auto; }
+.wappenreihe figcaption, .tinkturen figcaption { font-size: .85rem; margin-top: .2rem; }
+.tinkturen { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.tk-gruppe { border: 1px solid var(--rahmen); border-radius: 8px; padding: .5rem .7rem; text-align: center; }
+.tk-gruppe h4 { margin: 0 0 .4rem; font-variant: small-caps; letter-spacing: .04em; }
+.tk-gruppe figure { display: inline-block; margin: 0 .25rem; }
+.tk-gruppe svg { display: block; margin: 0 auto; }
+table.dreifelder { width: 100%; border-collapse: collapse; text-align: center; font-size: .95rem; }
+table.dreifelder caption { font-weight: bold; margin-bottom: .4rem; }
+table.dreifelder th, table.dreifelder td { border: 1px solid var(--rahmen); padding: .5rem .3rem; }
+td.df-w { background: #e9cf7a; color: #2b2118; }
+td.df-s { background: #b7cf9c; color: #2b2118; }
+td.df-b { background: #b49a76; color: #2b2118; }
+
+/* Beschriften */
+.beschriften-liste { list-style: none; padding: 0; display: grid; gap: .45rem; margin: .6rem 0; }
+@media (min-width: 620px) { .beschriften-liste { grid-template-columns: 1fr 1fr; } }
+.beschriften-liste li { display: flex; align-items: center; gap: .5rem; }
+.beschriften-liste .nrkreis {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; background: #a8281e; color: #fff;
+  display: grid; place-items: center; font-weight: bold;
+}
+.beschriften-liste select { flex: 1; }
+
+.konfigurator-hinweis { text-align: center; border: 2px dashed var(--gold); }
+
 .bild-platzhalter { border: 1px dashed var(--rahmen); border-radius: 8px; padding: 1.2rem; text-align: center; margin-top: .8rem; }
 
 .zeitstrahl { overflow-x: auto; padding-bottom: .4rem; }

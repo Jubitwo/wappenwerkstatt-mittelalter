@@ -95,9 +95,22 @@
       ziel.append(el("h2", null, "Wissen"));
       s.bloecke.forEach(b => {
         if (b.art === "zeitstrahl") { ziel.append(zeitstrahl()); return; }
+        if (b.art === "konfigurator") {
+          ziel.append(el("div", { class: "blatt konfigurator-hinweis" },
+            el("h3", null, "🛡 Wappenkonfigurator"),
+            el("p", null, t(b.text)),
+            b.link ? el("a", { class: "knopf haupt", href: b.link }, "Konfigurator öffnen") : el("p", { class: "hinweis" }, "Der Konfigurator wird gerade gebaut. Bis dahin gestaltest du dein Wappen auf Papier (Aufgabe unten).")));
+          return;
+        }
         const blatt = el("article", { class: "blatt initiale" });
         if (b.titel) blatt.append(el("h3", null, b.titel));
-        blatt.append(el("p", null, t(b.text)));
+        if (b.text) {
+          // Absätze: im Text durch Leerzeile ("\n\n") getrennt
+          const absaetze = t(b.text).split(/\n\n+/);
+          blatt.append(...absaetze.map(p => el("p", null, p)));
+        }
+        if (b.liste) blatt.append(el("ul", null, (window.WW.istEinfach() && b.liste.g ? b.liste.g : b.liste.m).map(x => el("li", null, x))));
+        if (b.grafik) { const g = window.Grafiken.erzeuge(b.grafik); if (g) blatt.append(g); }
         if (b.bild) blatt.append(bildBlock(b.bild));
         ziel.append(blatt);
       });
