@@ -986,6 +986,7 @@ window.STATIONEN = [
       },
       {
         art: "konfigurator",
+        link: "konfigurator.html",
         text: {
           m: "Im Wappenkonfigurator wählst du Schildform, Teilung, Farben und Figuren. Eine Checkliste zeigt dir, ob du alle wichtigen Regeln der Heraldik beachtet hast. Es gibt kein Richtig oder Falsch – es ist dein Wappen!",
           g: "Im Konfigurator machst du dein Wappen. Eine Liste hilft dir, an die Regeln zu denken."
@@ -996,7 +997,7 @@ window.STATIONEN = [
       {
         id: "a1", typ: "analog",
         frage: { m: "Dein eigenes Wappen – Entwurf", g: "Dein eigenes Wappen" },
-        info: { m: "Plane dein Wappen erst im Heft. Danach kannst du es im Konfigurator umsetzen.", g: "Plane zuerst im Heft." },
+        info: { m: "Plane dein Wappen erst im Heft. Setze es danach im Wappenkonfigurator um und speichere oder drucke es.", g: "Plane zuerst im Heft. Dann baue es im Konfigurator." },
         schritte: [
           { m: "Überlege: Wofür stehst du? Hobbys, Stärken, dein Name, dein Wohnort? Wähle höchstens zwei Ideen.", g: "Was passt zu dir? Wähle eine oder zwei Ideen." },
           { m: "Wähle eine Teilung oder ein Heroldsbild und höchstens zwei bis drei Tinkturen. Achte auf die Farbregel!", g: "Wähle zwei Farben. Denke an die Regel: nie Farbe auf Farbe." },

@@ -99,7 +99,7 @@
           ziel.append(el("div", { class: "blatt konfigurator-hinweis" },
             el("h3", null, "🛡 Wappenkonfigurator"),
             el("p", null, t(b.text)),
-            b.link ? el("a", { class: "knopf haupt", href: b.link }, "Konfigurator öffnen") : el("p", { class: "hinweis" }, "Der Konfigurator wird gerade gebaut. Bis dahin gestaltest du dein Wappen auf Papier (Aufgabe unten).")));
+            b.link ? el("a", { class: "knopf haupt", href: b.link }, "🛡 Konfigurator öffnen") : el("p", { class: "hinweis" }, "Der Konfigurator wird gerade gebaut. Bis dahin gestaltest du dein Wappen auf Papier (Aufgabe unten).")));
           return;
         }
         const blatt = el("article", { class: "blatt initiale" });

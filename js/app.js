@@ -158,6 +158,11 @@
     });
     if (knopfTheme) knopfTheme.addEventListener("click", WW.wechsleTheme);
     WW.kopfAktualisieren();
+    // Höhe der Kopfleiste merken (für mitlaufende Elemente, z. B. Wappen-Vorschau)
+    const kopf = document.querySelector(".kopf");
+    const kopfHoehe = () => { if (kopf) document.documentElement.style.setProperty("--kopf-hoehe", kopf.offsetHeight + "px"); };
+    kopfHoehe();
+    window.addEventListener("resize", kopfHoehe);
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", WW.kopfAktualisieren);
     }

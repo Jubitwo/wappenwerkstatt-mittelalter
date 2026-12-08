@@ -345,6 +345,69 @@ textarea {
   body { background: #fff; color: #000; }
   .blatt { box-shadow: none; }
   .nur-druck { display: block; }
+  body:has(#druck:not(:empty)) > *:not(#druck) { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* =========================================================
+   Wappenkonfigurator
+   ========================================================= */
+.konf-wrap { max-width: 1100px; }
+.konf-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) {
+  .konf-grid { grid-template-columns: 340px 1fr; }
+  .konf-vorschau { position: sticky; top: calc(var(--kopf-hoehe, 64px) + 12px); }
+}
+.konf-vorschau { text-align: center; margin: 0; }
+.wappen-buehne svg { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+@media (max-width: 899px) {
+  /* Auf dem Handy bleibt die Vorschau oben sichtbar, aber kleiner */
+  .konf-vorschau { position: sticky; top: calc(var(--kopf-hoehe, 64px) + 4px); z-index: 5; padding: .5rem; }
+  .wappen-buehne svg { max-width: 150px; max-height: 32vh; }
+  .fernblick p { display: none; }
+}
+.fernblick { display: flex; align-items: center; gap: .6rem; justify-content: center; margin-top: .6rem; }
+.fernblick #wappen-klein svg { display: block; }
+.fernblick p { margin: 0; text-align: left; font-size: .85rem; }
+
+.konf-schritte { display: grid; gap: .2rem; }
+fieldset.schritt { border: 1px solid var(--rahmen); margin: 0 0 .8rem; min-width: 0; }
+fieldset.schritt legend { font-weight: bold; font-size: 1.1rem; padding: 0 .4rem; font-variant: small-caps; letter-spacing: .03em; }
+.schritt-nr {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--akzent); color: #fff; font-variant: normal; font-size: .95rem; margin-right: .2rem;
+}
+.unterkopf { margin: .8rem 0 .3rem; font-size: .95rem; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: .45rem; }
+.kacheln.farben { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); }
+.kacheln.anzahl { grid-template-columns: repeat(3, minmax(70px, 110px)); }
+.kachel {
+  font: inherit; cursor: pointer; background: var(--bg); color: var(--tinte);
+  border: 2px solid var(--rahmen); border-radius: 10px; padding: .35rem .2rem .3rem;
+  display: flex; flex-direction: column; align-items: center; gap: .2rem; min-height: 48px;
+}
+.kachel svg { display: block; width: 46px; height: auto; max-height: 58px; }
+.kachel.farbe svg { width: 32px; }
+.kachel-text { font-size: .78rem; line-height: 1.15; text-align: center; }
+.kachel:hover { border-color: var(--blau); }
+.kachel[aria-pressed="true"] { border-color: var(--akzent); outline: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 18%, var(--bg)); }
+.kachel .zahl { font-size: 1.5rem; font-weight: bold; }
+.farbgruppen { display: flex; flex-direction: column; gap: .4rem; }
+.farbgruppe .etikett { margin-bottom: .2rem; }
+.textfeld { font: inherit; width: 100%; padding: .6rem; border-radius: 8px; border: 2px solid var(--rahmen); background: var(--bg); color: var(--tinte); min-height: 44px; }
+.feldname { display: block; font-weight: bold; margin: .6rem 0 .3rem; }
+
+.checkliste { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .4rem; }
+.checkliste li { display: flex; gap: .6rem; align-items: flex-start; padding: .45rem .6rem; border-radius: 8px; border: 1px solid var(--rahmen); background: var(--bg); }
+.checkliste li.ok { border-color: var(--ok); background: var(--ok-bg); }
+.checkliste li.offen { border-color: var(--gold); background: var(--tipp-bg); }
+.checkliste li.optional { opacity: .8; }
+.ck-symbol { font-weight: bold; width: 1.3rem; text-align: center; flex: none; }
+.ck-info { display: block; color: var(--tinte-weich); font-size: .85rem; }
+.ck-label { display: flex; gap: .6rem; align-items: center; cursor: pointer; }
+.ck-label input { width: 24px; height: 24px; accent-color: var(--ok); flex: none; }
+
+/* Druck: nur das Druckblatt */
+#druck { padding: 1cm; font-family: var(--schrift); color: #000; }
+#druck .druck-wappen svg { width: 8cm; height: auto; display: block; margin: .5cm auto; }
