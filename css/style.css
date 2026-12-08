@@ -471,9 +471,7 @@ fieldset.schritt.eingeklappt { padding-top: .4rem; padding-bottom: .4rem; }
 body {
   font-size: 1.14rem;
   background-image:
-    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(70, 40, 10, .30) 100%),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.1 0 0 0 0.11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  background-attachment: fixed, scroll;
 }
 
 /* ---------- Überschriften ---------- */
@@ -648,11 +646,9 @@ fieldset.schritt legend { font-family: var(--zwischen); font-variant: normal; fo
 /* Rasterpunkte auch im Seitenhintergrund (sehr leicht) */
 body {
   background-image:
-    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(70, 40, 10, .30) 100%),
     radial-gradient(var(--raster) 1px, transparent 1.3px),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.1 0 0 0 0.11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  background-size: auto, 9px 9px, auto;
-  background-attachment: fixed, scroll, scroll;
+  background-size: 9px 9px, auto;
 }
 
 /* Zinnen unter der Kopfleiste */
@@ -727,3 +723,13 @@ h1 { text-shadow: 3px 3px 0 var(--bg), 5px 5px 0 rgba(168, 40, 30, .55); }
 @media (prefers-reduced-motion: no-preference) { .held figure.herold-gross { transform: rotate(1.2deg); } }
 .zier-hist { text-align: center; margin: 1.8rem 0 1rem; }
 .zier-hist svg { width: min(320px, 90%); height: auto; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.25)); }
+
+/* Abgedunkelter Rand (Vignette) als eigene, fest stehende Ebene.
+   Vorher war sie ein Hintergrund mit „background-attachment: fixed“ –
+   das wird beim Scrollen (v. a. Safari/iPad) verzögert neu gezeichnet und rutschte als Schleier nach. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  top: 0; right: 0; bottom: 0; left: 0; /* Ersatz für ältere iPads ohne „inset“ */
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(70, 40, 10, .30) 100%);
+}
+@media print { body::before { display: none; } }
